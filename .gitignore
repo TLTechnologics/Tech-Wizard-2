@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Environment & Local Secrets
+.env
+.env.local
+.env.*.local
+
+# Private Uploads & Logs
+storage/
+*.log
+npm-debug.log*
+
+# Playwright / Testing artifacts
+test-results/
+playwright-report/
+.prisma/

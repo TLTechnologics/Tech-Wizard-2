@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif-accent: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* House 1: Burgundy & Gold */
+  --color-burgundy: #740f20;
+  --color-burgundy-bright: #9e1b32;
+  --color-gold: #d6ad60;
+  --color-parchment: #f4ebd5;
+
+  /* House 2: Emerald & Silver */
+  --color-emerald-deep: #123b30;
+  --color-emerald-forest: #1b5e46;
+  --color-silver: #bfc8c4;
+  --color-obsidian: #101817;
+
+  /* House 3: Midnight Blue & Bronze */
+  --color-midnight: #102b4c;
+  --color-royal: #244e78;
+  --color-bronze: #a87545;
+  --color-mist: #e8edf4;
+
+  /* House 4: Golden Yellow & Black */
+  --color-amber-gold: #e4b83f;
+  --color-amber-light: #f2cc65;
+  --color-charcoal: #191919;
+  --color-cream: #f8f0d9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: #0b192c;
+  color: #e8edf4;
+  font-family: var(--font-sans);
+}
+
+/* Font utility classes */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif-accent);
+}
+
+/* Lightweight GPU-only animations */
+@keyframes floatCandle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes flameFlicker {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scaleY(1.08) scaleX(0.94);
+  }
+}
+
+@keyframes broomFlyLeftToRight {
+  0% {
+    transform: translate3d(-15vw, 18px, 0) rotate(-3deg) scale(0.92);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(48vw, -16px, 0) rotate(1.5deg) scale(1);
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(115vw, 10px, 0) rotate(-2deg) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes broomFlyRightToLeft {
+  0% {
+    transform: translate3d(112vw, -8px, 0) scaleX(-1) rotate(-3deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  52% {
+    transform: translate3d(46vw, 14px, 0) scaleX(-1) rotate(2deg);
+    opacity: 0.82;
+  }
+  88% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-18vw, -10px, 0) scaleX(-1) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hatGentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1deg);
+  }
+}
+
+.animate-candle-float {
+  animation: floatCandle 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-flame {
+  animation: flameFlicker 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-broom-ltr {
+  animation: broomFlyLeftToRight 22s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-broom-rtl {
+  animation: broomFlyRightToLeft 27s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hat-float {
+  animation: hatGentleFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-candle-float,
+  .animate-flame,
+  .animate-broom-ltr,
+  .animate-broom-rtl,
+  .animate-hat-float {
+    animation: none !important;
+  }
+}
+
+/* Clean custom scrollbars for admin data tables */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(214, 173, 96, 0.35);
+  border-radius: 9999px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
