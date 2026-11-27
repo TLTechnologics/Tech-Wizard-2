@@ -1,134 +1,299 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  FordAngliaSilhouetteSvg,
+  HogwartsCastleLayer,
+  LjccaSilhouetteLayer,
+  WizardingSkyBackdrop,
+  getHogwartsWidthPx,
+  getLjccaWidthPx,
+} from "@/components/public/HeroWizardingCampusScene";
 
-const SESSION_KEY = "tw27_intro_seen_v1";
+// Tracks whether the cinematic intro has completed during this page load/refresh.
+// Intentionally kept in-memory (not sessionStorage) so browser open and refresh both play it.
+let hasPlayedIntroThisLoad = false;
+
+function cubicBezierPoint(
+  t: number,
+  p0: [number, number],
+  p1: [number, number],
+  p2: [number, number],
+  p3: [number, number]
+): [number, number] {
+  const u = 1 - t;
+  const uu = u * u;
+  const tt = t * t;
+  const uuu = uu * u;
+  const ttt = tt * t;
+  return [
+    uuu * p0[0] + 3 * uu * t * p1[0] + 3 * u * tt * p2[0] + ttt * p3[0],
+    uuu * p0[1] + 3 * uu * t * p1[1] + 3 * u * tt * p2[1] + ttt * p3[1],
+  ];
+}
+
+function cubicBezierTangent(
+  t: number,
+  p0: [number, number],
+  p1: [number, number],
+  p2: [number, number],
+  p3: [number, number]
+): [number, number] {
+  const u = 1 - t;
+  return [
+    3 * u * u * (p1[0] - p0[0]) +
+      6 * u * t * (p2[0] - p1[0]) +
+      3 * t * t * (p3[0] - p2[0]),
+    3 * u * u * (p1[1] - p0[1]) +
+      6 * u * t * (p2[1] - p1[1]) +
+      3 * t * t * (p3[1] - p2[1]),
+  ];
+}
+
+/** Gentle acceleration from Hogwarts followed by long silky deceleration approaching LJCCA. */
+function easeCinematicJourney(u: number): number {
+  const clamped = Math.max(0, Math.min(1, u));
+  return Math.pow(1 - Math.pow(1 - clamped, 2.25), 1.35);
+}
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
 
 export function CinematicLoader() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => !hasPlayedIntroThisLoad);
   const [fadingOut, setFadingOut] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [progress, setProgress] = useState(18);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [stageHeightPx, setStageHeightPx] = useState<number | null>(null);
+  const carRef = useRef<HTMLDivElement | null>(null);
+  const carFadingRef = useRef(false);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SESSION_KEY) === "1") {
-        return;
+    if (!visible) return;
+
+    const heroEl = document.getElementById("home");
+    const syncStageHeight = () => {
+      if (heroEl) {
+        setStageHeightPx(heroEl.getBoundingClientRect().height);
       }
-    } catch {
-      return;
-    }
+    };
+    syncStageHeight();
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Prevent wheel/touch/keyboard scrolling while intro plays without touching
+    // body overflow (avoids any scrollbar-gutter layout shift when revealing).
+    const preventScroll = (e: Event) => {
+      e.preventDefault();
+    };
+    const preventScrollKeys = (e: KeyboardEvent) => {
+      if (
+        ["Space", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(
+          e.code
+        )
+      ) {
+        e.preventDefault();
+      }
+    };
 
-    setVisible(true);
+    window.addEventListener("wheel", preventScroll, { passive: false });
+    window.addEventListener("touchmove", preventScroll, { passive: false });
+    window.addEventListener("keydown", preventScrollKeys);
+    window.addEventListener("resize", syncStageHeight);
 
-    const minDurationMs = prefersReduced ? 450 : 2100;
-    const maxTimeoutMs = prefersReduced ? 600 : 3200;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    const progressTimer = window.setInterval(() => {
-      setProgress((prev) => (prev >= 92 ? prev : prev + 14));
-    }, 260);
+    let rafId = 0;
+    let dismissed = false;
+    let startTime = 0;
 
-    const dismiss = () => {
-      setProgress(100);
+    const finishIntro = () => {
+      if (dismissed) return;
+      dismissed = true;
+      hasPlayedIntroThisLoad = true;
       setFadingOut(true);
-      try {
-        sessionStorage.setItem(SESSION_KEY, "1");
-      } catch {
-        // Ignore storage errors
-      }
       window.setTimeout(() => {
         setVisible(false);
-      }, 450);
+      }, prefersReduced ? 360 : 720);
     };
 
-    const readyTimer = window.setTimeout(dismiss, minDurationMs);
-    const hardCapTimer = window.setTimeout(dismiss, maxTimeoutMs);
+    const getTrajectory = () => {
+      const vw = window.innerWidth;
+      const stageH =
+        heroEl?.getBoundingClientRect().height ?? Math.round(window.innerHeight * 0.92);
+      const hogW = getHogwartsWidthPx(vw);
+      const ljccaW = getLjccaWidthPx(vw);
+      const ljccaScale = ljccaW / 640;
+      const ljccaH = 460 * ljccaScale;
+      const ljccaLeft = vw * (vw < 640 ? 1.02 : 1.015) - ljccaW;
+      const towerLeftX = ljccaLeft + 228 * ljccaScale;
+      const towerTopY = stageH - ljccaH + 84 * ljccaScale;
+
+      // Car base box is 184px wide (scaled responsively via transform so origin stays consistent)
+      const baseCarW = 184;
+      const endScale = vw >= 1280 ? 1.0 : vw >= 1024 ? 0.92 : vw >= 640 ? 0.8 : 0.64;
+      const startScale = endScale * 0.48;
+
+      // Start nestled right above Hogwarts castle spires
+      const p0: [number, number] = [
+        vw >= 640 ? hogW * 0.44 : hogW * 0.36,
+        stageH - hogW * 0.56,
+      ];
+
+      // Arrive beside LJCCA's upper-left bays without covering institutional facade details
+      const p3: [number, number] =
+        vw >= 640
+          ? [
+              towerLeftX - baseCarW * endScale * 0.56,
+              towerTopY + (vw >= 1024 ? 54 : 26),
+            ]
+          : [Math.max(vw * 0.36, towerLeftX - 58), Math.max(stageH * 0.54, towerTopY - 28)];
+
+      const dx = p3[0] - p0[0];
+      const p1: [number, number] = [
+        p0[0] + dx * 0.28,
+        Math.max(96, p0[1] - stageH * 0.25),
+      ];
+      const p2: [number, number] = [
+        p0[0] + dx * 0.68,
+        Math.max(82, p3[1] - stageH * 0.14),
+      ];
+
+      return { p0, p1, p2, p3, startScale, endScale };
+    };
+
+    if (prefersReduced) {
+      // Static calm scene placement beside LJCCA with short smooth dissolve
+      if (carRef.current) {
+        const { p3, endScale } = getTrajectory();
+        carRef.current.style.opacity = "1";
+        carRef.current.style.transform = `translate3d(${p3[0].toFixed(1)}px, ${p3[1].toFixed(1)}px, 0) translate(-50%, -50%) scale(${endScale.toFixed(3)}) rotate(2deg)`;
+      }
+      const reducedTimer = window.setTimeout(finishIntro, 500);
+      return () => {
+        window.clearTimeout(reducedTimer);
+        window.removeEventListener("wheel", preventScroll);
+        window.removeEventListener("touchmove", preventScroll);
+        window.removeEventListener("keydown", preventScrollKeys);
+        window.removeEventListener("resize", syncStageHeight);
+      };
+    }
+
+    const FLIGHT_START_MS = 180;
+    const FLIGHT_END_MS = 3100;
+    const CAR_EXIT_START_MS = 3150;
+    const CAR_EXIT_END_MS = 3480;
+    const REVEAL_START_MS = 3520;
+    const HARD_FALLBACK_MS = 4900;
+
+    const animateFrame = (now: number) => {
+      if (!startTime) startTime = now;
+      const elapsed = now - startTime;
+      const carEl = carRef.current;
+
+      if (carEl) {
+        const { p0, p1, p2, p3, startScale, endScale } = getTrajectory();
+
+        // Car fades in promptly right above Hogwarts towers at sequence start
+        const entryOpacity = clamp((elapsed - 30) / 220, 0, 1);
+        const progressRaw = clamp(
+          (elapsed - FLIGHT_START_MS) / (FLIGHT_END_MS - FLIGHT_START_MS),
+          0,
+          1
+        );
+        const s = easeCinematicJourney(progressRaw);
+
+        const [x, y] = cubicBezierPoint(s, p0, p1, p2, p3);
+        const [tx, ty] = cubicBezierTangent(s, p0, p1, p2, p3);
+
+        // Keep car tilted smoothly upward while banking gracefully along arc
+        const rawSlopeDeg = (Math.atan2(ty, Math.max(tx, 1)) * 180) / Math.PI;
+        const deltaTilt = clamp((rawSlopeDeg + 22) * 0.28, -9, 7);
+        const hoverMicroTilt = Math.sin(elapsed * 0.004) * 0.8;
+        const scale = lerp(startScale, endScale, Math.pow(s, 0.86));
+
+        // Arriving car completes fade before overlay reveals hero text underneath
+        const exitOpacity =
+          elapsed >= CAR_EXIT_START_MS
+            ? clamp(
+                1 - (elapsed - CAR_EXIT_START_MS) / (CAR_EXIT_END_MS - CAR_EXIT_START_MS),
+                0,
+                1
+              )
+            : 1;
+
+        carEl.style.opacity = (entryOpacity * exitOpacity).toFixed(3);
+        carEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${(deltaTilt + hoverMicroTilt).toFixed(2)}deg)`;
+      }
+
+      if (elapsed >= REVEAL_START_MS && !carFadingRef.current) {
+        if (document.readyState === "complete" || elapsed >= HARD_FALLBACK_MS - 600) {
+          carFadingRef.current = true;
+          finishIntro();
+          return;
+        }
+      }
+
+      if (!dismissed) {
+        rafId = window.requestAnimationFrame(animateFrame);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(animateFrame);
+    const hardCapTimer = window.setTimeout(finishIntro, HARD_FALLBACK_MS);
 
     return () => {
-      window.clearInterval(progressTimer);
-      window.clearTimeout(readyTimer);
+      window.cancelAnimationFrame(rafId);
       window.clearTimeout(hardCapTimer);
+      window.removeEventListener("wheel", preventScroll);
+      window.removeEventListener("touchmove", preventScroll);
+      window.removeEventListener("keydown", preventScrollKeys);
+      window.removeEventListener("resize", syncStageHeight);
     };
-  }, []);
-
-  const handleEnterNow = () => {
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // Ignore
-    }
-    setFadingOut(true);
-    window.setTimeout(() => setVisible(false), 320);
-  };
+  }, [visible]);
 
   if (!visible) return null;
 
   return (
     <div
-      aria-label="Loading TECH WIZARD 2027"
+      data-testid="cinematic-loader"
+      data-phase={fadingOut ? "revealing" : "playing"}
+      aria-label="Opening Wizarding Campus Scene"
+      aria-busy={!fadingOut}
       role="status"
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#091526] transition-opacity duration-500 ${
-        fadingOut ? "pointer-events-none opacity-0" : "opacity-100"
+      className={`fixed inset-0 z-[70] flex h-screen w-screen flex-col overflow-hidden bg-gradient-to-b from-[#071222] via-[#0F2747] to-[#0B1D36] select-none transition-opacity duration-700 ease-out ${
+        fadingOut ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"
       }`}
     >
-      {/* Attached MP4 cinematic video with poster fallback */}
-      {!videoFailed ? (
-        <video
-          ref={videoRef}
-          src="/media/tech-wizard-loader.mp4"
-          poster="/media/loader-poster.webp"
-          autoPlay
-          muted
-          playsInline
-          preload="metadata"
-          onError={() => setVideoFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/media/loader-poster.webp"
-          alt="TECH WIZARD 2027 Magical Castle"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      )}
+      {/* Hero-aligned stage ensures 0px shift between loading vista and #home underneath */}
+      <div
+        className="relative w-full shrink-0 overflow-hidden"
+        style={{ height: stageHeightPx ? `${stageHeightPx}px` : "92vh" }}
+      >
+        <WizardingSkyBackdrop />
+        <HogwartsCastleLayer idPrefix="tw-loader" />
 
-      {/* Subtle atmospheric dark overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#081322]/90 via-[#081322]/45 to-[#081322]/75" />
-
-      {/* Branding and non-blocking indicator */}
-      <div className="relative z-10 mx-auto flex max-w-lg flex-col items-center px-6 text-center">
-        <span className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#D6AD60]">
-          LJCCA • AiRA Lab
-        </span>
-        <h2 className="font-display text-3xl font-bold tracking-wider text-[#F4EBD5] sm:text-5xl">
-          TECH WIZARD
-        </h2>
-        <p className="font-serif-accent mt-2 text-lg italic text-[#E8EDF4]/90 sm:text-xl">
-          Where Imagination Meets Innovation
-        </p>
-
-        {/* Progress Track */}
-        <div className="mt-8 h-1 w-56 overflow-hidden rounded-full bg-[#E8EDF4]/20">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#A87545] via-[#D6AD60] to-[#F2CC65] transition-all duration-300 ease-out"
-            style={{ width: `${progress}%` }}
-          />
+        {/* Flying Ford Anglia silhouette traveling from Hogwarts towards LJCCA */}
+        <div
+          ref={carRef}
+          className="pointer-events-none absolute left-0 top-0 w-[184px] opacity-0 will-change-transform"
+        >
+          <div className="relative">
+            <div className="pointer-events-none absolute inset-[10%] rounded-full bg-[radial-gradient(ellipse_at_54%_50%,rgba(48,88,136,0.28)_0%,rgba(22,48,82,0.12)_56%,transparent_80%)] blur-lg" />
+            <span className="animate-exhaust-1 absolute left-[11%] top-[71%] h-1.5 w-2.5 rounded-full bg-[#9BBCE0]/24 blur-[1.5px]" />
+            <span className="animate-exhaust-2 absolute left-[8%] top-[74%] h-2 w-3 rounded-full bg-[#9BBCE0]/18 blur-[2px]" />
+            <FordAngliaSilhouetteSvg idPrefix="tw-loader" />
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleEnterNow}
-          className="mt-6 rounded-full border border-[#D6AD60]/50 bg-[#102B4C]/70 px-5 py-1.5 text-xs font-medium tracking-wider text-[#F4EBD5] transition-colors hover:border-[#D6AD60] hover:bg-[#102B4C]"
-        >
-          Enter Academy
-        </button>
+        <LjccaSilhouetteLayer idPrefix="tw-loader" />
       </div>
+
+      {/* Bottom atmospheric terrain continuation below 92vh during fullscreen intro */}
+      <div className="w-full flex-1 bg-gradient-to-b from-[#071221] to-[#040A15]" />
     </div>
   );
 }

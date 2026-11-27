@@ -195,7 +195,7 @@ export function ProjectTrackerClient() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919] hover:bg-[#F2CC65] disabled:opacity-50"
+            className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919] hover:bg-[#F2CC65] disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -361,7 +361,7 @@ export function ProjectTrackerClient() {
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-lg bg-[#D6AD60] px-5 py-2 text-sm font-bold text-[#191919]"
+                className="font-wizarding rounded-lg bg-[#D6AD60] px-5 py-2 text-sm font-bold text-[#191919]"
               >
                 Resubmit for Review
               </button>

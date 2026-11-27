@@ -1,9 +1,26 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-display: "Cinzel", Georgia, serif;
+@font-face {
+  font-family: "Harry P";
+  src: url("/fonts/harry-p.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+}
+
+:root {
+  --font-harry: "Harry P", "Cinzel", Georgia, serif;
+  --font-wizarding: "Cinzel", "Cormorant Garamond", Georgia, serif;
   --font-serif-accent: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@theme inline {
+  --font-display: var(--font-harry);
+  --font-wizarding: var(--font-wizarding);
+  --font-serif-accent: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* House 1: Burgundy & Gold */
   --color-burgundy: #740f20;
@@ -47,6 +64,20 @@ body {
 /* Font utility classes */
 .font-display {
   font-family: var(--font-display);
+  font-synthesis-weight: none;
+  letter-spacing: 0.025em;
+}
+
+.font-harry-hero {
+  font-family: var(--font-harry);
+  font-synthesis-weight: none;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 14px rgba(214, 173, 96, 0.22);
+}
+
+.font-wizarding {
+  font-family: var(--font-wizarding);
+  letter-spacing: 0.03em;
 }
 
 .font-serif-accent {
@@ -128,6 +159,30 @@ body {
   }
 }
 
+@keyframes angliaIdleHover {
+  0%,
+  100% {
+    transform: translate3d(-4px, 3px, 0) scale(0.978) rotate(-0.7deg);
+  }
+  50% {
+    transform: translate3d(8px, -5px, 0) scale(1.022) rotate(0.85deg);
+  }
+}
+
+@keyframes exhaustWisp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(-20px, 9px, 0) scale(1.7);
+    opacity: 0;
+  }
+}
+
 .animate-candle-float {
   animation: floatCandle 6.5s ease-in-out infinite;
   will-change: transform;
@@ -153,13 +208,153 @@ body {
   will-change: transform;
 }
 
+.animate-anglia-float {
+  animation: angliaIdleHover 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-exhaust-1 {
+  animation: exhaustWisp 3.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-exhaust-2 {
+  animation: exhaustWisp 4.1s ease-out infinite;
+  animation-delay: -1.3s;
+  will-change: transform, opacity;
+}
+
+.animate-exhaust-3 {
+  animation: exhaustWisp 3.8s ease-out infinite;
+  animation-delay: -2.4s;
+  will-change: transform, opacity;
+}
+
+/* Pause ambient hero keyframes while zoomed/hidden off-screen */
+[data-hero-idle="false"] .animate-anglia-float,
+[data-hero-idle="false"] .animate-exhaust-1,
+[data-hero-idle="false"] .animate-exhaust-2,
+[data-hero-idle="false"] .animate-exhaust-3,
+.tw-board-content[data-board-active="false"] .animate-candle-float,
+.tw-board-content[data-board-active="false"] .animate-flame {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-candle-float,
   .animate-flame,
   .animate-broom-ltr,
   .animate-broom-rtl,
-  .animate-hat-float {
+  .animate-hat-float,
+  .animate-anglia-float,
+  .animate-exhaust-1,
+  .animate-exhaust-2,
+  .animate-exhaust-3 {
     animation: none !important;
+  }
+}
+
+/* Fullscreen vs Wall Teaser smooth GPU layer crossfade inside physical board */
+.tw-board-shell[data-presentation="teaser"] .tw-board-teaser {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.tw-board-shell[data-presentation="teaser"] .tw-board-full {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.tw-board-shell[data-presentation="zooming"] .tw-board-teaser {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tw-board-shell[data-presentation="zooming"] .tw-board-full {
+  opacity: 0.45;
+  pointer-events: none;
+  visibility: visible;
+}
+
+.tw-board-shell[data-presentation="fullscreen"] .tw-board-teaser {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.tw-board-shell[data-presentation="fullscreen"] .tw-board-full {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.tw-board-teaser,
+.tw-board-full {
+  transition: opacity 0.2s ease-out;
+}
+
+/* Staggered reveal on full-screen notice board presentation (0ms exit delay so reverse scroll never lingers) */
+.tw-board-content .tw-reveal-head,
+.tw-board-content .tw-reveal-desc,
+.tw-board-content .tw-reveal-card,
+.tw-board-content .tw-reveal-cta {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+  transition-delay: 0ms;
+}
+
+.tw-board-content[data-board-active="true"] .tw-reveal-head {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.34s ease-out 20ms, transform 0.34s ease-out 20ms;
+}
+
+.tw-board-content[data-board-active="true"] .tw-reveal-desc {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.34s ease-out 70ms, transform 0.34s ease-out 70ms;
+}
+
+.tw-board-content[data-board-active="true"] .tw-reveal-card:nth-child(1) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.34s ease-out 100ms, transform 0.34s ease-out 100ms;
+}
+.tw-board-content[data-board-active="true"] .tw-reveal-card:nth-child(2) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.34s ease-out 135ms, transform 0.34s ease-out 135ms;
+}
+.tw-board-content[data-board-active="true"] .tw-reveal-card:nth-child(3) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.34s ease-out 170ms, transform 0.34s ease-out 170ms;
+}
+.tw-board-content[data-board-active="true"] .tw-reveal-card:nth-child(n + 4) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.34s ease-out 200ms, transform 0.34s ease-out 200ms;
+}
+
+.tw-board-content[data-board-active="true"] .tw-reveal-cta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.34s ease-out 180ms, transform 0.34s ease-out 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-board-content .tw-reveal-head,
+  .tw-board-content .tw-reveal-desc,
+  .tw-board-content .tw-reveal-card,
+  .tw-board-content .tw-reveal-cta,
+  .tw-board-teaser,
+  .tw-board-full {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

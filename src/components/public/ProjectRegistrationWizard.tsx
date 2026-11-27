@@ -105,7 +105,7 @@ export function ProjectRegistrationWizard({
         </p>
         <Link
           href="/track"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-semibold text-[#191919]"
+          className="font-wizarding mt-6 inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-semibold text-[#191919]"
         >
           <Search className="h-4 w-4" />
           Track Existing Submission
@@ -491,7 +491,7 @@ export function ProjectRegistrationWizard({
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
+              className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               Save & Continue to Project Details
@@ -831,7 +831,7 @@ export function ProjectRegistrationWizard({
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
+              className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               Submit Project for Review

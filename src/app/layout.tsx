@@ -11,7 +11,12 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "./globals.css";
+import { HarryPotterSnitchFlight } from "@/components/public/HarryPotterSnitchFlight";
 
 export const metadata: Metadata = {
   title: {
@@ -61,8 +66,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/harry-p.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="antialiased selection:bg-[#D6AD60]/30 selection:text-[#F4EBD5]">
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <MotionConfig reducedMotion="user">
+          {children}
+          <HarryPotterSnitchFlight />
+        </MotionConfig>
       </body>
     </html>
   );

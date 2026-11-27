@@ -271,7 +271,7 @@ export function TalkingSortingHat() {
             <SortingHatSvg className="h-7 w-7" speaking={isSpeaking} />
           </div>
           <div className="hidden pr-1 sm:block">
-            <p className="font-display text-xs font-semibold tracking-wider text-[#F2CC65]">
+            <p className="font-wizarding text-xs font-semibold tracking-wider text-[#F2CC65]">
               Enchanted Hat
             </p>
             <p className="text-[11px] text-[#E8EDF4]/80">Ask Event Guide</p>
@@ -283,6 +283,7 @@ export function TalkingSortingHat() {
       {open && (
         <div
           role="dialog"
+          data-hat-dialog="true"
           aria-label="Enchanted Hat Event Guide"
           className="flex h-[min(540px,82vh)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[#D6AD60]/50 bg-[#0B192C] text-[#E8EDF4] shadow-2xl"
         >

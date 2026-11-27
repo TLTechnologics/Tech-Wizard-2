@@ -62,9 +62,26 @@ export function GoldenParticlesCanvas() {
     );
     io.observe(canvas);
 
+    let isHeroSectionActive = true;
+    const heroSection = canvas.closest("section");
+    const onNavTint = (e: Event) => {
+      const detail = (e as CustomEvent<{ scrolled?: boolean }>).detail;
+      if (typeof detail?.scrolled === "boolean") {
+        isHeroSectionActive = !detail.scrolled;
+      }
+    };
+    window.addEventListener("tw:scroll-nav-tint", onNavTint);
+
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
-      if (!isVisible || document.hidden) return;
+      if (
+        !isVisible ||
+        document.hidden ||
+        !isHeroSectionActive ||
+        (heroSection && heroSection.style.visibility === "hidden")
+      ) {
+        return;
+      }
       if (now - lastTime < 33) return; // Cap ~30fps for subtle sparkle efficiency
       lastTime = now;
 
@@ -96,6 +113,7 @@ export function GoldenParticlesCanvas() {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       io.disconnect();
+      window.removeEventListener("tw:scroll-nav-tint", onNavTint);
     };
   }, []);
 

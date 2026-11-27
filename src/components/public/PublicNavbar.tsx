@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Sparkles, X, Shield } from "lucide-react";
+import { Menu, X, Shield } from "lucide-react";
+import { TechWizardMonogram } from "@/components/public/TechWizardMonogram";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home", sectionId: "home" },
@@ -28,23 +29,52 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
     }
 
     const sentinel = document.getElementById("hero-nav-sentinel");
+    const onTint = (e: Event) => {
+      const detail = (e as CustomEvent<{ scrolled?: boolean }>).detail;
+      if (typeof detail?.scrolled === "boolean") {
+        setScrolled(detail.scrolled);
+      }
+    };
+    const onStation = (e: Event) => {
+      const detail = (e as CustomEvent<{ id?: string; scrolled?: boolean }>).detail;
+      if (detail?.id) {
+        setActiveSection(detail.id);
+      }
+      if (typeof detail?.scrolled === "boolean") {
+        setScrolled(detail.scrolled);
+      }
+    };
+
+    window.addEventListener("tw:scroll-nav-tint", onTint);
+    window.addEventListener("tw:active-station", onStation);
+
     if (!sentinel) {
       setScrolled(true);
-      return;
+      return () => {
+        window.removeEventListener("tw:scroll-nav-tint", onTint);
+        window.removeEventListener("tw:active-station", onStation);
+      };
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setScrolled(!entry?.isIntersecting);
+        if (!document.querySelector('[data-testid="virtual-journey-viewport"]')) {
+          setScrolled(!entry?.isIntersecting);
+        }
       },
       { threshold: 0 }
     );
     observer.observe(sentinel);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("tw:scroll-nav-tint", onTint);
+      window.removeEventListener("tw:active-station", onStation);
+    };
   }, [forceSolid, pathname]);
 
   useEffect(() => {
     if (pathname !== "/") return;
+    if (document.querySelector('[data-testid="virtual-journey-viewport"]')) return;
 
     const sectionIds = ["home", "about", "schedule", "workshops", "tech-gallery", "contact"];
     const elements = sectionIds
@@ -83,27 +113,18 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled
-          ? "border-b border-[#D6AD60]/25 bg-[#091526]/92 shadow-lg backdrop-blur-md"
+          ? "border-b border-[#D6AD60]/25 bg-[#091526]/96 shadow-lg"
           : "bg-gradient-to-b from-[#081322]/85 to-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Tech Wizard Crest Logo */}
+        {/* Tech Wizard TW Monogram Crest */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-[#F4EBD5] focus:outline-none"
+          aria-label="TECH WIZARD 2027 Home"
+          className="group flex items-center gap-2 focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6AD60]/55 bg-[#102B4C] text-[#F2CC65] transition-colors group-hover:border-[#F2CC65]">
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <div className="leading-tight">
-            <span className="font-display block text-sm font-bold tracking-[0.12em] text-[#F4EBD5] sm:text-base">
-              TECH WIZARD
-            </span>
-            <span className="block text-[10px] font-medium tracking-[0.18em] text-[#D6AD60]">
-              2027 • LJCCA
-            </span>
-          </div>
+          <TechWizardMonogram className="h-11 w-[54px] transition-transform duration-300 group-hover:scale-[1.03]" />
         </Link>
 
         {/* Desktop Nav */}
@@ -117,7 +138,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`font-wizarding rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
                     ? "bg-[#D6AD60]/15 text-[#F2CC65]"
                     : "text-[#E8EDF4]/85 hover:bg-white/5 hover:text-[#F4EBD5]"
@@ -133,7 +154,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
         <div className="hidden items-center gap-3 lg:flex">
           <Link
             href="/register-project"
-            className="rounded-lg border border-[#D6AD60]/55 bg-[#740F20]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#F4EBD5] transition-colors hover:bg-[#9E1B32]"
+            className="font-wizarding rounded-lg border border-[#D6AD60]/55 bg-[#740F20]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#F4EBD5] transition-colors hover:bg-[#9E1B32]"
           >
             Submit Project
           </Link>
@@ -170,7 +191,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                  className={`font-wizarding rounded-lg px-3 py-2 text-sm font-medium ${
                     active
                       ? "bg-[#D6AD60]/15 text-[#F2CC65]"
                       : "text-[#E8EDF4]/90 hover:bg-white/5"
@@ -184,7 +205,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
               <Link
                 href="/register-project"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg bg-[#D6AD60] px-4 py-2 text-xs font-semibold text-[#191919]"
+                className="font-wizarding rounded-lg bg-[#D6AD60] px-4 py-2 text-xs font-semibold text-[#191919]"
               >
                 Register Your Project
               </Link>

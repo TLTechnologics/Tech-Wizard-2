@@ -68,7 +68,7 @@ export function CountdownTimer() {
           key={u.label}
           className="flex min-w-[64px] flex-col items-center rounded-lg border border-[#D6AD60]/35 bg-[#09182C]/75 px-3 py-2.5 sm:min-w-[78px]"
         >
-          <span className="font-display text-xl font-bold tabular-nums text-[#F2CC65] sm:text-2xl">
+          <span className="font-wizarding text-xl font-bold tabular-nums text-[#F2CC65] sm:text-2xl">
             {time ? String(u.value).padStart(2, "0") : "--"}
           </span>
           <span className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-[#E8EDF4]/75">

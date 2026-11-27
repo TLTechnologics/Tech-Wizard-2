@@ -398,7 +398,7 @@ export function VisitorTicketPortal({
             <button
               type="submit"
               disabled={loading || allowedDates.length === 0}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-3 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
+              className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-3 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -445,7 +445,7 @@ export function VisitorTicketPortal({
           <button
             type="submit"
             disabled={lookupLoading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#D6AD60]/60 bg-[#740F20] px-4 py-2.5 text-sm font-semibold text-[#F4EBD5] hover:bg-[#9E1B32] disabled:opacity-50"
+            className="font-wizarding inline-flex items-center justify-center gap-2 rounded-lg border border-[#D6AD60]/60 bg-[#740F20] px-4 py-2.5 text-sm font-semibold text-[#F4EBD5] hover:bg-[#9E1B32] disabled:opacity-50"
           >
             {lookupLoading && <Loader2 className="h-4 w-4 animate-spin" />}
             Open Digital Pass

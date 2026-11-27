@@ -2,14 +2,38 @@ import Link from "next/link";
 import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import type { PublicSiteSettings } from "@/lib/settings";
 
-export function PublicFooter({ settings }: { settings: PublicSiteSettings }) {
+export function PublicFooter({
+  settings,
+  sectionId = "contact",
+  compactBoard = false,
+}: {
+  settings: PublicSiteSettings;
+  sectionId?: string;
+  compactBoard?: boolean;
+}) {
   return (
     <footer
-      id="contact"
-      className="border-t border-[#D6AD60]/25 bg-[#121417] text-[#E8EDF4]"
+      id={sectionId}
+      className={
+        compactBoard
+          ? "text-[#E8EDF4]"
+          : "border-t border-[#D6AD60]/25 bg-[#121417] text-[#E8EDF4]"
+      }
     >
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div
+        className={
+          compactBoard
+            ? "mx-auto px-1 py-1"
+            : "mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+        }
+      >
+        <div
+          className={
+            compactBoard
+              ? "grid gap-5 sm:grid-cols-2"
+              : "grid gap-10 md:grid-cols-2 lg:grid-cols-4"
+          }
+        >
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2.5">
@@ -17,10 +41,10 @@ export function PublicFooter({ settings }: { settings: PublicSiteSettings }) {
                 <Sparkles className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="font-display text-base font-bold tracking-wider text-[#F4EBD5]">
+                <h3 className="font-display text-base font-bold tracking-[0.04em] text-[#F4EBD5]">
                   TECH WIZARD 2027
                 </h3>
-                <p className="text-xs text-[#D6AD60]">
+                <p className="font-serif-accent text-sm italic text-[#D6AD60]">
                   Where Imagination Meets Innovation
                 </p>
               </div>
@@ -41,7 +65,7 @@ export function PublicFooter({ settings }: { settings: PublicSiteSettings }) {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#D6AD60]">
+            <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
               Quick Links
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-[#E8EDF4]/80">
@@ -80,7 +104,7 @@ export function PublicFooter({ settings }: { settings: PublicSiteSettings }) {
 
           {/* Contact Details (Admin Configurable) */}
           <div>
-            <h4 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#D6AD60]">
+            <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
               Contact & Venue
             </h4>
             <ul className="mt-4 space-y-3 text-sm text-[#E8EDF4]/80">
@@ -111,7 +135,7 @@ export function PublicFooter({ settings }: { settings: PublicSiteSettings }) {
 
           {/* Social & Portals */}
           <div>
-            <h4 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#D6AD60]">
+            <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
               Connect & Portals
             </h4>
             <div className="mt-4 flex flex-wrap gap-2">

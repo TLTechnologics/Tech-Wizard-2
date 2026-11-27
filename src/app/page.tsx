@@ -108,8 +108,11 @@ export default async function HomePage() {
       />
       <CinematicLoader />
       <PublicNavbar />
-      <HomeSections schedule={schedule} settings={settings} />
-      <PublicFooter settings={settings} />
+      <HomeSections
+        schedule={schedule}
+        settings={settings}
+        footerNode={<PublicFooter settings={settings} sectionId={undefined} />}
+      />
       <TalkingSortingHat />
     </div>
   );
