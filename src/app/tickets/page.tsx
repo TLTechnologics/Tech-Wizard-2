@@ -73,15 +73,18 @@ export default async function VisitorTicketsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#5E0C1A] via-[#740F20] to-[#102B4C] text-[#F4EBD5]">
       <PublicNavbar forceSolid />
-      <main className="mx-auto max-w-4xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
-        <div className="mb-8 text-center">
-          <span className="font-serif-accent text-xs font-semibold uppercase tracking-[0.24em] text-[#D6AD60]">
+      <main className="mx-auto max-w-4xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8">
+        <div className="mb-7 text-center sm:mb-8">
+          <span className="font-serif-accent text-xs font-semibold uppercase tracking-[0.2em] text-[#D6AD60] sm:tracking-[0.24em]">
             External College Visitor Passes
           </span>
-          <h1 className="font-display mt-2 text-3xl font-bold text-[#F4EBD5] sm:text-4xl">
+          <h1
+            className="font-display mt-2 font-bold text-[#F4EBD5]"
+            style={{ fontSize: "clamp(1.7rem, 4.5vw, 2.5rem)" }}
+          >
             Tech Gallery Visitor Tickets
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#F4EBD5]/85">
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#F4EBD5]/85 sm:mt-3">
             Obtain your official digital invitation with a secure QR code for
             Tech Gallery at LJ College of Computer Application (LJCCA).
           </p>

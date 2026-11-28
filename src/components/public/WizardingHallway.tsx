@@ -9,7 +9,9 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { getLjccaPortalAnchor } from "@/components/public/HeroWizardingCampusScene";
+import { TechWizardLogo } from "@/components/public/TechWizardLogo";
 
 export type ClassroomHouseTone =
   | "burgundy"
@@ -457,11 +459,19 @@ function MorphingNoticeBoardShell({
   presentation,
   spellGlow,
   fullContent,
+  onPrevStation,
+  onNextStation,
+  onHomeStation,
+  hasNext,
 }: {
   station: StationMeta;
   presentation: "teaser" | "zooming" | "fullscreen";
   spellGlow: boolean;
   fullContent: ReactNode;
+  onPrevStation: () => void;
+  onNextStation: () => void;
+  onHomeStation: () => void;
+  hasNext: boolean;
 }) {
   const palette = HOUSE_PALETTES[station.tone];
 
@@ -472,7 +482,7 @@ function MorphingNoticeBoardShell({
       className="tw-board-shell relative h-full w-full"
     >
       <div
-        className={`relative h-full w-full rounded-2xl border-[6px] p-1.5 sm:border-[8px] sm:p-2 ${palette.boardFrame} ${
+        className={`relative h-full w-full rounded-2xl border-[4px] p-1 sm:border-[8px] sm:p-2 ${palette.boardFrame} ${
           spellGlow
             ? "ring-2 ring-[#F5D376]/75 shadow-[0_0_24px_rgba(242,204,101,0.3)]"
             : ""
@@ -480,19 +490,19 @@ function MorphingNoticeBoardShell({
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-2.5 top-2.5 z-20 h-3 w-3 rounded-full border border-[#F5D376]/70 bg-[#9C763B]"
+          className="pointer-events-none absolute left-2 top-2 z-20 h-2.5 w-2.5 rounded-full border border-[#F5D376]/70 bg-[#9C763B] sm:left-2.5 sm:top-2.5 sm:h-3 sm:w-3"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-2.5 top-2.5 z-20 h-3 w-3 rounded-full border border-[#F5D376]/70 bg-[#9C763B]"
+          className="pointer-events-none absolute right-2 top-2 z-20 h-2.5 w-2.5 rounded-full border border-[#F5D376]/70 bg-[#9C763B] sm:right-2.5 sm:top-2.5 sm:h-3 sm:w-3"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 h-3 w-3 rounded-full border border-[#F5D376]/70 bg-[#9C763B]"
+          className="pointer-events-none absolute bottom-2 left-2 z-20 h-2.5 w-2.5 rounded-full border border-[#F5D376]/70 bg-[#9C763B] sm:bottom-2.5 sm:left-2.5 sm:h-3 sm:w-3"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 h-3 w-3 rounded-full border border-[#F5D376]/70 bg-[#9C763B]"
+          className="pointer-events-none absolute bottom-2 right-2 z-20 h-2.5 w-2.5 rounded-full border border-[#F5D376]/70 bg-[#9C763B] sm:bottom-2.5 sm:right-2.5 sm:h-3 sm:w-3"
         />
 
         <div
@@ -501,53 +511,85 @@ function MorphingNoticeBoardShell({
           }`}
         >
           {/* STATE A: Compact Side-Wall Teaser */}
-          <div className="tw-board-teaser absolute inset-0 flex flex-col items-center justify-center p-5 text-center sm:p-10">
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] shadow-md sm:gap-3 sm:px-6 sm:py-2 sm:text-lg ${palette.badgeBg} ${palette.badgeText}`}
-            >
-              <span className="h-2 w-2 rounded-full bg-[#F2CC65]" />
-              <span>{station.chamberLabel}</span>
-            </div>
+          <div className="tw-board-teaser absolute inset-0 flex flex-col items-center justify-center p-4 text-center sm:p-10">
+            <div className="tw-board-teaser-inner flex w-full max-w-xl flex-col items-center border-y border-[#C5A46D]/30 py-7 sm:max-w-none sm:border-0 sm:py-0">
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-bold uppercase tracking-[0.18em] shadow-md sm:gap-3 sm:px-6 sm:py-2 sm:text-lg ${palette.badgeBg} ${palette.badgeText}`}
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-[#F2CC65]" />
+                <span>{station.chamberLabel}</span>
+              </div>
 
-            <h3 className="font-display mt-4 text-3xl font-bold leading-tight sm:mt-8 sm:text-5xl lg:text-6xl">
-              {station.boardTitle}
-            </h3>
+              <h3 className="font-display mt-4 text-[36px] font-bold leading-[1.1] min-[390px]:text-[40px] sm:mt-8 sm:text-5xl lg:text-6xl">
+                {station.boardTitle}
+              </h3>
 
-            <div
-              className={`mt-4 max-w-xl rounded-2xl border-2 px-5 py-4 shadow-xl sm:mt-8 sm:px-8 sm:py-7 ${palette.teaserAccent}`}
-            >
-              <p className="font-serif-accent text-xs font-semibold uppercase tracking-[0.18em] text-[#D6AD60] sm:text-xl">
-                {station.teaserEyebrow}
+              <div
+                className={`mt-4 w-full max-w-xl rounded-2xl border-2 px-5 py-4 shadow-xl sm:mt-8 sm:px-8 sm:py-7 ${palette.teaserAccent}`}
+              >
+                <p className="font-serif-accent text-sm font-semibold uppercase tracking-[0.16em] text-[#D6AD60] min-[390px]:text-base sm:text-xl sm:tracking-[0.18em]">
+                  {station.teaserEyebrow}
+                </p>
+                <p className="mt-2 text-lg font-medium leading-snug min-[390px]:text-xl sm:mt-3 sm:text-2xl lg:text-3xl">
+                  {station.teaserHighlight}
+                </p>
+              </div>
+
+              <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#D6AD60]/50 bg-black/45 px-5 py-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#F5D376] min-[390px]:text-base sm:mt-9 sm:gap-3 sm:px-6 sm:py-2.5 sm:text-lg">
+                <span className="h-2 w-2 rounded-full bg-[#F5D376]" />
+                {station.teaserActionHint}
               </p>
-              <p className="mt-1.5 text-base font-medium leading-snug sm:mt-3 sm:text-2xl lg:text-3xl">
-                {station.teaserHighlight}
-              </p>
             </div>
-
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#D6AD60]/50 bg-black/45 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5D376] sm:mt-9 sm:gap-3 sm:px-6 sm:py-2.5 sm:text-lg">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F5D376] sm:h-2 sm:w-2" />
-              {station.teaserActionHint}
-            </p>
           </div>
 
           {/* STATE B: Full-Screen Section Content */}
           <div
             data-board-scroll="true"
             data-board-active={presentation === "fullscreen" ? "true" : "false"}
-            className="tw-board-content tw-board-full thin-scrollbar relative h-full w-full overflow-y-auto overscroll-contain px-5 py-7 sm:px-8 sm:py-9 lg:px-10"
+            className="tw-board-content tw-board-full thin-scrollbar relative h-full w-full overflow-y-auto overscroll-contain px-3 py-3.5 sm:px-8 sm:py-8 lg:px-10"
           >
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#C5A46D]/25 pb-3">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#C5A46D]/25 pb-3 sm:mb-5">
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${palette.badgeBg} ${palette.badgeText}`}
+                className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] sm:gap-2 sm:px-3.5 sm:tracking-[0.2em] ${palette.badgeBg} ${palette.badgeText}`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F2CC65]" />
-                <span>{station.chamberLabel}</span>
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F2CC65]" />
+                <span className="shrink-0">{station.chamberLabel}</span>
                 <span className="opacity-45">•</span>
-                <span>{station.boardTitle}</span>
+                <span className="truncate">{station.boardTitle}</span>
               </div>
-              <span className="text-[11px] font-medium uppercase tracking-[0.18em] opacity-65">
+              <span className="hidden text-[11px] font-medium uppercase tracking-[0.18em] opacity-65 lg:inline">
                 Scroll to return to hallway
               </span>
+              <div className="flex items-center gap-1.5 lg:hidden">
+                <button
+                  type="button"
+                  onClick={onPrevStation}
+                  aria-label="Back to previous chapter"
+                  className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#C5A46D]/45 bg-black/30 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-current hover:bg-black/45"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  Back
+                </button>
+                <button
+                  type="button"
+                  onClick={onHomeStation}
+                  aria-label="Return to Home"
+                  className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-[#C5A46D]/40 bg-black/25 p-1.5 text-current hover:bg-black/45"
+                >
+                  <Home className="h-3.5 w-3.5" />
+                </button>
+                {hasNext && (
+                  <button
+                    type="button"
+                    onClick={onNextStation}
+                    aria-label="Continue to next chapter"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#C5A46D]/55 bg-[#D6AD60]/20 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-current hover:bg-[#D6AD60]/35"
+                  >
+                    Next
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {fullContent}
@@ -727,7 +769,7 @@ function LjccaEntranceInteriorStage({
         {/* MONUMENTAL "ABOUT US" ARCHITECTURAL STONE & ANTIQUE GOLD WALL SIGN (SCENE 5) */}
         <div
           ref={boardMountRef}
-          className="pointer-events-none absolute left-1/2 top-[48%] z-10 w-[88vw] max-w-[760px] will-change-transform"
+          className="pointer-events-none absolute left-1/2 top-[48%] z-10 w-[90vw] max-w-[760px] will-change-transform sm:w-[88vw]"
           style={{
             transformOrigin: "center center",
             transform: "translate3d(0, 0, 0) translate(-50%, -50%) scale(0.38)",
@@ -739,11 +781,11 @@ function LjccaEntranceInteriorStage({
             className="relative mx-auto w-full will-change-transform"
           >
             {/* Outer Deep Carved Stone Wall Niche & Pediment Frame */}
-            <div className="relative rounded-[6px] border border-[#C5A46D]/35 bg-gradient-to-b from-[#132642] via-[#0B192E] to-[#060E1B] p-2.5 shadow-2xl sm:p-4">
+            <div className="relative rounded-[6px] border border-[#C5A46D]/35 bg-gradient-to-b from-[#132642] via-[#0B192E] to-[#060E1B] p-2 shadow-2xl sm:p-4">
               {/* Classical Cornice Top Molding overhanging stone niche */}
               <div
                 aria-hidden="true"
-                className="mx-auto -mt-4 mb-2 h-2.5 w-[96%] rounded-t-sm border-x border-t border-[#D6AD60]/45 bg-gradient-to-b from-[#1E375C] to-[#0D1B30] shadow-md sm:-mt-5 sm:mb-3 sm:h-3"
+                className="mx-auto -mt-3.5 mb-1.5 h-2 w-[96%] rounded-t-sm border-x border-t border-[#D6AD60]/45 bg-gradient-to-b from-[#1E375C] to-[#0D1B30] shadow-md sm:-mt-5 sm:mb-3 sm:h-3"
               />
 
               {/* Flanking Carved Vertical Pilaster Strips inside Monument Frame */}
@@ -757,11 +799,11 @@ function LjccaEntranceInteriorStage({
               />
 
               {/* Aged Bronze Perimeter Fillet & Honed Dark-Navy Architectural Slate Tablet */}
-              <div className="relative overflow-hidden rounded-[3px] border-2 border-[#B38842]/75 bg-[linear-gradient(155deg,#0C1C32_0%,#081324_48%,#050C17_100%)] px-6 py-12 text-center shadow-[inset_0_4px_28px_rgba(0,0,0,0.88)] sm:px-14 sm:py-16">
+              <div className="relative overflow-hidden rounded-[3px] border-2 border-[#B38842]/75 bg-[linear-gradient(155deg,#0C1C32_0%,#081324_48%,#050C17_100%)] px-4 py-9 text-center shadow-[inset_0_4px_28px_rgba(0,0,0,0.88)] sm:px-14 sm:py-16">
                 {/* Inner fine gilt brass inset border */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-2.5 rounded-[2px] border border-[#F2CC65]/28 sm:inset-3.5"
+                  className="pointer-events-none absolute inset-2 rounded-[2px] border border-[#F2CC65]/28 sm:inset-3.5"
                 />
 
                 {/* Warm Gallery Cove & Concealed Lettering Uplight Halo */}
@@ -774,16 +816,21 @@ function LjccaEntranceInteriorStage({
                   className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F5D376]/12 to-transparent"
                 />
 
+                {/* Official Shield Seal crowning the engraved plaque (strictly image alt, adds zero textContent) */}
+                <div className="relative mb-3 flex justify-center sm:mb-4">
+                  <TechWizardLogo size="sm" />
+                </div>
+
                 {/* Antique Brass Corner Anchor Rosettes */}
-                <span aria-hidden="true" className="absolute left-4 top-4 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:left-5 sm:top-5 sm:h-2.5 sm:w-2.5" />
-                <span aria-hidden="true" className="absolute right-4 top-4 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:right-5 sm:top-5 sm:h-2.5 sm:w-2.5" />
-                <span aria-hidden="true" className="absolute bottom-4 left-4 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:bottom-5 sm:left-5 sm:h-2.5 sm:w-2.5" />
-                <span aria-hidden="true" className="absolute bottom-4 right-4 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:bottom-5 sm:right-5 sm:h-2.5 sm:w-2.5" />
+                <span aria-hidden="true" className="absolute left-3.5 top-3.5 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:left-5 sm:top-5 sm:h-2.5 sm:w-2.5" />
+                <span aria-hidden="true" className="absolute right-3.5 top-3.5 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:right-5 sm:top-5 sm:h-2.5 sm:w-2.5" />
+                <span aria-hidden="true" className="absolute bottom-3.5 left-3.5 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:bottom-5 sm:left-5 sm:h-2.5 sm:w-2.5" />
+                <span aria-hidden="true" className="absolute bottom-3.5 right-3.5 h-2 w-2 rotate-45 border border-[#F5D376]/75 bg-[#8E682E] sm:bottom-5 sm:right-5 sm:h-2.5 sm:w-2.5" />
 
                 {/* Symmetric Upper Architectural Ornament Rule */}
                 <div
                   aria-hidden="true"
-                  className="relative mx-auto mb-5 flex w-40 items-center justify-center gap-3 sm:mb-7 sm:w-56"
+                  className="relative mx-auto mb-3.5 flex w-32 items-center justify-center gap-2.5 sm:mb-6 sm:w-56 sm:gap-3"
                 >
                   <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D6AD60]/65 to-[#F5D376]" />
                   <span className="h-2 w-2 rotate-45 border border-[#F5D376] bg-[#C5983F]/80 shadow-[0_0_10px_rgba(242,204,101,0.75)]" />
@@ -794,9 +841,9 @@ function LjccaEntranceInteriorStage({
                 <div
                   role="text"
                   aria-label="ABOUT US"
-                  className="font-wizarding relative select-none font-bold uppercase tracking-[0.22em] text-[#E9C56B]"
+                  className="font-wizarding relative select-none font-bold uppercase tracking-[0.16em] text-[#E9C56B] sm:tracking-[0.22em]"
                   style={{
-                    fontSize: "clamp(2.1rem, 5.6vw, 4.35rem)",
+                    fontSize: "clamp(1.75rem, 6.2vw, 4.35rem)",
                     lineHeight: 1.08,
                     textShadow:
                       "0 2px 3px rgba(0,0,0,0.9), 0 0 18px rgba(242,204,101,0.3)",
@@ -808,7 +855,7 @@ function LjccaEntranceInteriorStage({
                 {/* Symmetric Lower Engraved Rule */}
                 <div
                   aria-hidden="true"
-                  className="relative mx-auto mt-5 flex w-48 items-center justify-center gap-2 sm:mt-7 sm:w-64"
+                  className="relative mx-auto mt-3.5 flex w-36 items-center justify-center gap-2 sm:mt-7 sm:w-64"
                 >
                   <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D6AD60]/55 to-[#E9C56B]/85" />
                   <span className="h-1 w-1 rounded-full bg-[#F5D376]/85" />
@@ -821,7 +868,7 @@ function LjccaEntranceInteriorStage({
               {/* Stepped Stone Plinth Sill */}
               <div
                 aria-hidden="true"
-                className="mx-auto mt-2 h-2 w-[98%] rounded-b-sm border-x border-b border-[#D6AD60]/30 bg-gradient-to-b from-[#0A1628] to-[#050C17] sm:mt-3 sm:h-2.5"
+                className="mx-auto mt-1.5 h-2 w-[98%] rounded-b-sm border-x border-b border-[#D6AD60]/30 bg-gradient-to-b from-[#0A1628] to-[#050C17] sm:mt-3 sm:h-2.5"
               />
             </div>
           </div>
@@ -867,6 +914,7 @@ export function VirtualWizardingViewport({
   const prevGlowRef = useRef(-1);
   const prevScrolledRef = useRef<boolean | null>(null);
   const prevHeroIdleRef = useRef<boolean | null>(null);
+  const mobileMenuOpenRef = useRef(false);
   const scheduleRenderRef = useRef<() => void>(() => {});
   const snapTimerRef = useRef<number>(0);
 
@@ -907,9 +955,14 @@ export function VirtualWizardingViewport({
         detail: { id: st.id, index: idx, scrolled: isScrolled },
       })
     );
+    window.dispatchEvent(
+      new CustomEvent("tw:scroll-nav-tint", {
+        detail: { scrolled: isScrolled },
+      })
+    );
   }, []);
 
-  // Direct navbar/CTA station jump -> transitions cleanly without overlapping multi-boards
+  // Direct navbar/CTA station jump -> transitions cleanly without overlapping multi-boards or lag
   const jumpToStation = useCallback(
     (stationIdx: number) => {
       const clamped = clamp(stationIdx, 0, BOARD_STATIONS.length);
@@ -927,10 +980,12 @@ export function VirtualWizardingViewport({
         return;
       }
 
-      // If jumping directly across stations, position cleanly at approach edge of target chapter
+      // When jumping cleanly to Home (0) or About (1), start past the heavy interior SVG zoom layer
+      // so reverse/back navigation to About Us or Home renders smoothly with zero mobile lag
       const curU = currentProgressRef.current;
-      if (Math.abs(targetU - curU) > 1.2) {
-        currentProgressRef.current = clamped === 0 ? 0.85 : targetU - 0.65;
+      if (Math.abs(targetU - curU) > 0.72) {
+        currentProgressRef.current =
+          clamped === 0 ? 0.52 : clamped === 1 ? 2.74 : targetU - 0.55;
       }
       targetProgressRef.current = targetU;
       scheduleRenderRef.current();
@@ -971,15 +1026,28 @@ export function VirtualWizardingViewport({
     bodyEl.style.height = "100%";
     window.scrollTo(0, 0);
 
-    const preventNativeScroll = () => {
+    const resetContainerScroll = () => {
       if (window.scrollY !== 0 || window.scrollX !== 0) {
         window.scrollTo(0, 0);
       }
+      for (const container of [
+        stageRef.current,
+        worldRef.current,
+        corridorStageRef.current,
+        stageRef.current?.parentElement,
+      ]) {
+        if (container) {
+          if (container.scrollLeft !== 0) container.scrollLeft = 0;
+          if (container.scrollTop !== 0) container.scrollTop = 0;
+        }
+      }
     };
-    window.addEventListener("scroll", preventNativeScroll, { passive: true });
+
+    resetContainerScroll();
+    window.addEventListener("scroll", resetContainerScroll, { capture: true, passive: true });
 
     return () => {
-      window.removeEventListener("scroll", preventNativeScroll);
+      window.removeEventListener("scroll", resetContainerScroll, { capture: true });
       htmlEl.style.overflow = prevHtmlOverflow;
       htmlEl.style.height = prevHtmlHeight;
       bodyEl.style.overflow = prevBodyOverflow;
@@ -1022,6 +1090,10 @@ export function VirtualWizardingViewport({
 
     const handleHashChange = () => {
       const id = window.location.hash.replace(/^#/, "");
+      if (!id || id === "home") {
+        jumpToStation(0);
+        return;
+      }
       const idx = JOURNEY_STATIONS.findIndex((s) => s.id === id);
       if (idx >= 0) jumpToStation(idx);
     };
@@ -1033,7 +1105,9 @@ export function VirtualWizardingViewport({
       const rawHref = anchor.getAttribute("href") ?? "";
       if (rawHref === "/") {
         e.preventDefault();
-        window.history.replaceState(null, "", "/");
+        if (window.location.hash) {
+          window.history.pushState(null, "", "/");
+        }
         jumpToStation(0);
         return;
       }
@@ -1042,7 +1116,10 @@ export function VirtualWizardingViewport({
         const idx = JOURNEY_STATIONS.findIndex((s) => s.id === hashId);
         if (idx >= 0) {
           e.preventDefault();
-          window.history.replaceState(null, "", `/#${hashId}`);
+          const targetHash = `/#${hashId}`;
+          if (window.location.pathname === "/" && window.location.hash !== `#${hashId}`) {
+            window.history.pushState(null, "", targetHash);
+          }
           jumpToStation(idx);
         }
       }
@@ -1050,10 +1127,12 @@ export function VirtualWizardingViewport({
 
     window.addEventListener("tw:navigate-station", handleNavigate);
     window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener("popstate", handleHashChange);
     document.addEventListener("click", handleHashLinkClick);
     return () => {
       window.removeEventListener("tw:navigate-station", handleNavigate);
       window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener("popstate", handleHashChange);
       document.removeEventListener("click", handleHashLinkClick);
     };
   }, [jumpToStation]);
@@ -1087,10 +1166,19 @@ export function VirtualWizardingViewport({
       return loader?.getAttribute("data-phase") === "playing";
     };
 
+    const onMobileMenuToggle = (e: Event) => {
+      const detail = (e as CustomEvent<{ open?: boolean }>).detail;
+      mobileMenuOpenRef.current = Boolean(detail?.open);
+      if (mobileMenuOpenRef.current) {
+        touchLastYRef.current = null;
+      }
+    };
+    window.addEventListener("tw:mobile-menu-toggle", onMobileMenuToggle);
+
     const onWheel = (e: WheelEvent) => {
-      if (isLoaderBlocking()) return;
+      if (isLoaderBlocking() || mobileMenuOpenRef.current) return;
       const el = e.target instanceof Element ? e.target : null;
-      if (el?.closest("[data-hat-dialog='true']")) return;
+      if (el?.closest("[data-hat-dialog='true']") || el?.closest("#mobile-navigation-drawer")) return;
       if (shouldYieldToInnerBoard(e.target, e.deltaY)) return;
 
       e.preventDefault();
@@ -1107,16 +1195,21 @@ export function VirtualWizardingViewport({
     };
 
     const onTouchStart = (e: TouchEvent) => {
-      if (isLoaderBlocking() || e.touches.length === 0) return;
+      if (isLoaderBlocking() || mobileMenuOpenRef.current || e.touches.length === 0) return;
       touchLastYRef.current = e.touches[0].clientY;
     };
 
     const onTouchMove = (e: TouchEvent) => {
-      if (isLoaderBlocking() || touchLastYRef.current === null || e.touches.length === 0) {
+      if (
+        isLoaderBlocking() ||
+        mobileMenuOpenRef.current ||
+        touchLastYRef.current === null ||
+        e.touches.length === 0
+      ) {
         return;
       }
       const el = e.target instanceof Element ? e.target : null;
-      if (el?.closest("[data-hat-dialog='true']")) return;
+      if (el?.closest("[data-hat-dialog='true']") || el?.closest("#mobile-navigation-drawer")) return;
 
       const currentY = e.touches[0].clientY;
       const dy = touchLastYRef.current - currentY;
@@ -1136,15 +1229,18 @@ export function VirtualWizardingViewport({
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (isLoaderBlocking()) return;
+      if (isLoaderBlocking() || mobileMenuOpenRef.current) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
       if (["ArrowDown", "PageDown", "Space"].includes(e.code)) {
         e.preventDefault();
         if (mq.matches || e.code === "PageDown") {
-          const curStop = Math.round(targetProgressRef.current);
-          const nextStop = clamp(curStop + 1, 0, MAX_PROGRESS);
+          const nextStop = clamp(
+            Math.floor(targetProgressRef.current + 0.15) + 1,
+            0,
+            MAX_PROGRESS
+          );
           lastInputTimeRef.current = performance.now();
           targetProgressRef.current = nextStop;
           if (mq.matches) jumpToStation(stationIdxFromProgress(nextStop));
@@ -1155,8 +1251,11 @@ export function VirtualWizardingViewport({
       } else if (["ArrowUp", "PageUp"].includes(e.code)) {
         e.preventDefault();
         if (mq.matches || e.code === "PageUp") {
-          const curStop = Math.round(targetProgressRef.current);
-          const prevStop = clamp(curStop - 1, 0, MAX_PROGRESS);
+          const prevStop = clamp(
+            Math.ceil(targetProgressRef.current - 0.15) - 1,
+            0,
+            MAX_PROGRESS
+          );
           lastInputTimeRef.current = performance.now();
           targetProgressRef.current = prevStop;
           if (mq.matches) jumpToStation(stationIdxFromProgress(prevStop));
@@ -1263,8 +1362,8 @@ export function VirtualWizardingViewport({
             const tx = (vw * 0.5 - doorX) * panX;
             const ty = ((isMobile ? vh * 0.55 : vh * 0.56) - doorY) * panY;
             const zoomU = clamp(u / 1.24, 0, 1);
-            // Hardware-friendly 3.45x max zoom paired with threshold doors (avoids huge bitmap allocation)
-            const camScale = 1 + Math.pow(zoomU, 1.18) * (isMobile ? 2.05 : 2.45);
+            const camScale =
+              1 + Math.pow(zoomU, 1.16) * (isMobile ? 1.38 : isTablet ? 1.85 : 2.45);
 
             heroSceneEl.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${camScale.toFixed(4)})`;
             heroSceneEl.style.setProperty(
@@ -1284,11 +1383,12 @@ export function VirtualWizardingViewport({
       }
 
       // 2. SCENE 4–5: LJCCA GROUND-FLOOR GRAND ENTRANCE INTERIOR + MONUMENTAL "ABOUT US" BOARD
+      // Cleanly hidden before u = 2.86 so settled About Us (u = 3.0) has ZERO background SVG overdraw
       const entranceStageEl = entranceStageRef.current;
       if (entranceStageEl) {
-        const interiorActive = u >= 0.8 && u <= 3.24;
-        const intIn = smoothstep(0.82, 1.22, u);
-        const intOut = 1 - smoothstep(2.62, 3.2, u);
+        const interiorActive = u >= 0.78 && u <= 2.86;
+        const intIn = smoothstep(0.8, 1.2, u);
+        const intOut = 1 - smoothstep(2.44, 2.84, u);
         const intAlpha = interiorActive ? intIn * intOut : 0;
 
         if (intAlpha <= 0.01) {
@@ -1304,13 +1404,13 @@ export function VirtualWizardingViewport({
 
           const apertureEl = entranceApertureRef.current;
           if (apertureEl) {
-            const ap = smoothstep(0.82, 1.38, clamp(u, 0.8, 1.42));
+            const ap = smoothstep(0.8, 1.36, clamp(u, 0.78, 1.4));
             const apScale = 0.88 + ap * 0.12;
             apertureEl.style.transform = `translate3d(0, 0, 0) scale(${apScale.toFixed(4)})`;
           }
 
-          const leafOpen = smoothstep(0.82, 1.42, u);
-          const leafFade = 1 - smoothstep(1.16, 1.42, u);
+          const leafOpen = smoothstep(0.8, 1.4, u);
+          const leafFade = 1 - smoothstep(1.14, 1.4, u);
           const leafShift = 10 + leafOpen * 46;
           if (entranceDoorLRef.current) {
             entranceDoorLRef.current.style.transform = `translate3d(${(-leafShift).toFixed(2)}vw, 0, 0)`;
@@ -1322,22 +1422,23 @@ export function VirtualWizardingViewport({
           }
 
           if (entranceColumnsRef.current) {
-            const colScale = 1 + smoothstep(1.0, 2.58, clamp(u, 1.0, 2.7)) * 0.56;
+            const colBoost = isMobile ? 0.28 : 0.56;
+            const colScale = 1 + smoothstep(1.0, 2.54, clamp(u, 1.0, 2.6)) * colBoost;
             entranceColumnsRef.current.style.transform = `translate3d(0, 0, 0) scale(${colScale.toFixed(4)})`;
           }
 
           if (entranceBoardMountRef.current) {
             const approachT = smoothstep(0.82, 2.0, clamp(u, 0, 2.05));
-            const pushT = smoothstep(2.0, 2.56, clamp(u, 2.0, 2.6));
+            const pushT = smoothstep(2.0, 2.52, clamp(u, 2.0, 2.56));
             const boardScale =
-              u <= 2.0 ? 0.36 + approachT * 0.64 : 1.0 + pushT * 0.22;
+              u <= 2.0 ? 0.36 + approachT * 0.64 : 1.0 + pushT * (isMobile ? 0.12 : 0.22);
             const boardTy = u <= 2.0 ? (1 - approachT) * 18 : 0;
             entranceBoardMountRef.current.style.transform = `translate3d(0, ${boardTy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${boardScale.toFixed(4)})`;
           }
 
           if (entranceBoardPlaqueRef.current) {
             const plaqueIn = smoothstep(0.82, 1.24, u);
-            const plaqueOut = 1 - smoothstep(2.14, 2.48, u);
+            const plaqueOut = 1 - smoothstep(2.06, 2.42, u);
             entranceBoardPlaqueRef.current.style.opacity = (plaqueIn * plaqueOut).toFixed(4);
           }
         }
@@ -1481,18 +1582,23 @@ export function VirtualWizardingViewport({
         }
 
         const cycle = ((walkDist * 1.15) % 1 + 1) % 1;
+        const activeBayCount = isMobile ? 4 : NUM_DEPTH_BAYS;
         for (let i = 0; i < NUM_DEPTH_BAYS; i++) {
-          const depth = (i / NUM_DEPTH_BAYS + cycle) % 1;
+          const depth = (i / activeBayCount + cycle) % 1;
 
           const bayEl = bayRefs.current[i];
           if (bayEl) {
-            const bayScale = 0.26 * Math.exp(depth * 2.02);
-            const bayOpacity =
-              Math.min(smoothstep(0.01, 0.2, depth), 1 - smoothstep(0.8, 1.0, depth)) *
-              (1 - maxFullscreenZoom * 0.75) *
-              0.96;
-            bayEl.style.transform = `translate3d(0, 0, 0) scale(${bayScale.toFixed(3)})`;
-            bayEl.style.opacity = bayOpacity.toFixed(3);
+            if (isMobile && i >= 4) {
+              bayEl.style.opacity = "0";
+            } else {
+              const bayScale = 0.26 * Math.exp(depth * 2.02);
+              const bayOpacity =
+                Math.min(smoothstep(0.01, 0.2, depth), 1 - smoothstep(0.8, 1.0, depth)) *
+                (1 - maxFullscreenZoom * 0.75) *
+                0.96;
+              bayEl.style.transform = `translate3d(0, 0, 0) scale(${bayScale.toFixed(3)})`;
+              bayEl.style.opacity = bayOpacity.toFixed(3);
+            }
           }
 
           const pY = Math.pow(depth, 2.25);
@@ -1529,10 +1635,10 @@ export function VirtualWizardingViewport({
       // STRICT SINGLE ACTIVE NOTICE BOARD LIFECYCLE (ZERO OVERLAP GUARANTEED):
       // Board 0 (#about): [2.46, 3.50] | Boards 1..5: [2*b + 1.54, 2*b + 3.50]
       const nextPres: Array<"teaser" | "zooming" | "fullscreen"> = [];
-      const wallScale = isMobile ? 0.48 : isTablet ? 0.36 : 0.31;
-      const wallShiftX = isMobile ? 21 : isTablet ? 27 : 29;
-      const wallShiftY = isMobile ? -90 : isTablet ? -18 : -16;
-      const wallRotY = isMobile ? -8 : -17;
+      const wallScale = isMobile ? 0.68 : isTablet ? 0.44 : 0.31;
+      const wallShiftX = isMobile ? 11 : isTablet ? 24 : 29;
+      const wallShiftY = isMobile ? -76 : isTablet ? -18 : -16;
+      const wallRotY = isMobile ? -4 : isTablet ? -12 : -17;
 
       let winningBoardIdx = -1;
       for (let b = 0; b < BOARD_STATIONS.length; b++) {
@@ -1749,6 +1855,7 @@ export function VirtualWizardingViewport({
       mq.removeEventListener("change", onMqChange);
       if (rafId) window.cancelAnimationFrame(rafId);
       if (snapTimerRef.current) window.clearTimeout(snapTimerRef.current);
+      window.removeEventListener("tw:mobile-menu-toggle", onMobileMenuToggle);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
@@ -1763,6 +1870,20 @@ export function VirtualWizardingViewport({
     [activeNavIdx]
   );
 
+  const showMobileDock =
+    activeNavIdx > 0 && presentations[activeNavIdx - 1] !== "fullscreen";
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("tw:mobile-dock-toggle", { detail: { active: showMobileDock } })
+    );
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent("tw:mobile-dock-toggle", { detail: { active: false } })
+      );
+    };
+  }, [showMobileDock]);
+
   return (
     <div
       ref={stageRef}
@@ -1770,7 +1891,7 @@ export function VirtualWizardingViewport({
       data-active-station={activeMeta.id}
       data-journey-progress="0.000"
       data-presentation-mode="entrance"
-      className="relative h-screen w-screen overflow-hidden bg-[#071222]"
+      className="tw-svh-screen relative w-screen overflow-hidden bg-[#071222]"
     >
       {/* ENTRANCE HERO COURTYARD (`#home`) */}
       <section
@@ -1778,7 +1899,7 @@ export function VirtualWizardingViewport({
         ref={heroRef}
         data-hero-idle="true"
         aria-hidden={activeNavIdx !== 0}
-        className="fixed inset-0 z-10 h-screen w-screen overflow-hidden [contain:layout_style_paint] will-change-transform"
+        className="tw-svh-screen fixed inset-0 z-10 w-screen overflow-hidden [contain:layout_style_paint] will-change-transform"
         style={{ opacity: 1, visibility: "visible", pointerEvents: "auto" }}
       >
         {heroNode}
@@ -1799,7 +1920,7 @@ export function VirtualWizardingViewport({
       <div
         ref={worldRef}
         data-testid="hallway-corridor-stage"
-        className="pointer-events-none fixed inset-0 z-30 h-screen w-screen overflow-hidden [perspective:1400px]"
+        className="tw-svh-screen pointer-events-none fixed inset-0 z-30 w-screen overflow-hidden [perspective:1400px]"
         style={{ opacity: 0, visibility: "hidden" }}
       >
         {/* Dynamic moving camera-coupled corridor architecture + Harry (enters after #about) */}
@@ -2036,7 +2157,7 @@ export function VirtualWizardingViewport({
         <div
           ref={harryRef}
           data-testid="walking-wizard-character"
-          className="pointer-events-none absolute bottom-[3.5%] left-[6%] z-40 h-[165px] w-[120px] sm:bottom-[5%] sm:left-[18%] sm:h-[240px] sm:w-[175px] lg:left-[26%] lg:h-[285px] lg:w-[208px] will-change-transform"
+          className="pointer-events-none absolute bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-[4%] z-40 h-[180px] w-[132px] min-[400px]:h-[192px] min-[400px]:w-[140px] sm:bottom-[5%] sm:left-[18%] sm:h-[240px] sm:w-[175px] lg:left-[26%] lg:h-[285px] lg:w-[208px] will-change-transform"
           style={
             {
               "--hw-leg-l": "0",
@@ -2068,7 +2189,7 @@ export function VirtualWizardingViewport({
               boardRefs.current[bIdx] = el;
             }}
             aria-hidden={presentations[bIdx] !== "fullscreen"}
-            className="fixed left-1/2 top-[53%] h-[78vh] max-h-[750px] w-[94vw] max-w-[1140px] [contain:layout_style_paint] will-change-transform sm:h-[82vh]"
+            className="tw-board-section fixed left-1/2 max-w-[1140px] [contain:layout_style_paint] will-change-transform"
             style={{
               opacity: 0,
               visibility: "hidden",
@@ -2081,6 +2202,10 @@ export function VirtualWizardingViewport({
               station={station}
               presentation={presentations[bIdx] ?? "teaser"}
               spellGlow={glowingBoardIdx === bIdx}
+              onPrevStation={() => jumpToStation(bIdx)}
+              onNextStation={() => jumpToStation(bIdx + 2)}
+              onHomeStation={() => jumpToStation(0)}
+              hasNext={bIdx + 1 < BOARD_STATIONS.length}
               fullContent={
                 boardNodes[station.id as Exclude<StationMeta["id"], "home">]
               }
@@ -2088,6 +2213,65 @@ export function VirtualWizardingViewport({
           </section>
         ))}
       </div>
+
+      {/* Coordinated Full-Width Mobile Hallway / Schedule Navigation Dock (respects safe areas & clears Floating Hat) */}
+      {showMobileDock && (
+        <nav
+          aria-label="Mobile hallway navigation"
+          style={{
+            bottom: "max(0.75rem, env(safe-area-inset-bottom))",
+            left: "max(0.75rem, env(safe-area-inset-left))",
+            right: "max(0.75rem, env(safe-area-inset-right))",
+          }}
+          className="no-print fixed z-[47] mx-auto flex max-w-md items-center justify-between gap-2 rounded-2xl border border-[#D6AD60]/55 bg-[#091526]/96 p-1.5 shadow-2xl lg:hidden"
+        >
+          <button
+            type="button"
+            onClick={() => jumpToStation(activeNavIdx - 1)}
+            aria-label="Previous section"
+            className="font-wizarding inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-white/15 bg-[#102B4C]/85 px-3 text-xs font-semibold uppercase tracking-wider text-[#F4EBD5] transition-colors hover:border-[#D6AD60]/60 sm:px-4"
+          >
+            <ChevronLeft className="h-4 w-4 shrink-0" />
+            <span className="hidden min-[360px]:inline">Prev</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => jumpToStation(0)}
+            aria-label={`Jump back to Home from ${activeMeta.boardTitle}`}
+            className="flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center rounded-xl px-2 py-1 text-center hover:bg-white/5"
+          >
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D6AD60]">
+              {activeMeta.chamberLabel} • {activeNavIdx}/{BOARD_STATIONS.length}
+            </span>
+            <span className="font-wizarding w-full truncate text-sm font-bold uppercase tracking-wider text-[#F2CC65]">
+              {activeMeta.shortLabel}
+            </span>
+          </button>
+
+          {activeNavIdx < BOARD_STATIONS.length ? (
+            <button
+              type="button"
+              onClick={() => jumpToStation(activeNavIdx + 1)}
+              aria-label="Next section"
+              className="font-wizarding inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D6AD60]/55 bg-[#740F20]/90 px-3 text-xs font-semibold uppercase tracking-wider text-[#F4EBD5] transition-colors hover:bg-[#9E1B32] sm:px-4"
+            >
+              <span className="hidden min-[360px]:inline">Next</span>
+              <ChevronRight className="h-4 w-4 shrink-0" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => jumpToStation(0)}
+              aria-label="Return to Home"
+              className="font-wizarding inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D6AD60]/55 bg-[#740F20]/90 px-3 text-xs font-semibold uppercase tracking-wider text-[#F4EBD5] transition-colors hover:bg-[#9E1B32] sm:px-4"
+            >
+              <Home className="h-4 w-4 shrink-0" />
+              <span className="hidden min-[360px]:inline">Home</span>
+            </button>
+          )}
+        </nav>
+      )}
 
       {/* Discreet Station Compass Diamonds */}
       <nav

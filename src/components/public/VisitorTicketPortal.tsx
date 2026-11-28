@@ -240,7 +240,7 @@ export function VisitorTicketPortal({
       ) : (
         <form
           onSubmit={handleRegister}
-          className="space-y-6 rounded-2xl border border-[#D6AD60]/40 bg-[#0D1E35]/95 p-6 shadow-2xl sm:p-8"
+          className="space-y-6 rounded-2xl border border-[#D6AD60]/40 bg-[#0D1E35]/95 p-4 shadow-2xl sm:p-8"
         >
           <div>
             <h2 className="font-display text-xl font-bold text-[#F4EBD5]">
@@ -308,7 +308,7 @@ export function VisitorTicketPortal({
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#E8EDF4]/80">
                 Full Name *
@@ -319,7 +319,7 @@ export function VisitorTicketPortal({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Diya Shah"
-                className="w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -333,7 +333,7 @@ export function VisitorTicketPortal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="diya@college.edu"
-                className="w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -347,7 +347,7 @@ export function VisitorTicketPortal({
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
                 placeholder="+91 98765 43210"
-                className="w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -361,7 +361,7 @@ export function VisitorTicketPortal({
                 value={collegeName}
                 onChange={(e) => setCollegeName(e.target.value)}
                 placeholder="Your College / University"
-                className="w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -375,7 +375,7 @@ export function VisitorTicketPortal({
                 value={courseDepartment}
                 onChange={(e) => setCourseDepartment(e.target.value)}
                 placeholder="e.g. B.Tech CE / BCA / B.Sc CS"
-                className="w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -389,7 +389,7 @@ export function VisitorTicketPortal({
                 value={semesterYear}
                 onChange={(e) => setSemesterYear(e.target.value)}
                 placeholder="e.g. Semester 6 / 3rd Year"
-                className="w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#091526] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
           </div>
@@ -398,7 +398,7 @@ export function VisitorTicketPortal({
             <button
               type="submit"
               disabled={loading || allowedDates.length === 0}
-              className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-3 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
+              className="font-wizarding inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-3 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50 sm:w-auto"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -414,17 +414,17 @@ export function VisitorTicketPortal({
       {/* Retrieve Existing Ticket */}
       <div
         id="lookup"
-        className="rounded-2xl border border-[#D6AD60]/30 bg-[#091526]/90 p-6 shadow-xl"
+        className="rounded-2xl border border-[#D6AD60]/30 bg-[#091526]/90 p-4 shadow-xl sm:p-6"
       >
         <div className="flex items-center gap-2.5">
-          <QrCode className="h-5 w-5 text-[#D6AD60]" />
-          <h3 className="font-display text-lg font-bold text-[#F4EBD5]">
+          <QrCode className="h-5 w-5 shrink-0 text-[#D6AD60]" />
+          <h3 className="font-display text-base font-bold text-[#F4EBD5] sm:text-lg">
             Already Registered? Retrieve Your Visitor Pass
           </h3>
         </div>
         <form
           onSubmit={handleLookup}
-          className="mt-4 grid gap-4 sm:grid-cols-3"
+          className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-4"
         >
           <input
             type="text"
@@ -432,7 +432,7 @@ export function VisitorTicketPortal({
             value={lookupTicket}
             onChange={(e) => setLookupTicket(e.target.value)}
             placeholder="Ticket ID (e.g. TW27-D21-XXXX)"
-            className="rounded-lg border border-white/15 bg-[#102B4C]/40 px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+            className="min-h-[44px] rounded-lg border border-white/15 bg-[#102B4C]/40 px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
           />
           <input
             type="email"
@@ -440,12 +440,12 @@ export function VisitorTicketPortal({
             value={lookupEmail}
             onChange={(e) => setLookupEmail(e.target.value)}
             placeholder="Registered Email"
-            className="rounded-lg border border-white/15 bg-[#102B4C]/40 px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+            className="min-h-[44px] rounded-lg border border-white/15 bg-[#102B4C]/40 px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
           />
           <button
             type="submit"
             disabled={lookupLoading}
-            className="font-wizarding inline-flex items-center justify-center gap-2 rounded-lg border border-[#D6AD60]/60 bg-[#740F20] px-4 py-2.5 text-sm font-semibold text-[#F4EBD5] hover:bg-[#9E1B32] disabled:opacity-50"
+            className="font-wizarding inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D6AD60]/60 bg-[#740F20] px-4 py-2.5 text-sm font-semibold text-[#F4EBD5] hover:bg-[#9E1B32] disabled:opacity-50"
           >
             {lookupLoading && <Loader2 className="h-4 w-4 animate-spin" />}
             Open Digital Pass

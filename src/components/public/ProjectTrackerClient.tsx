@@ -150,7 +150,7 @@ export function ProjectTrackerClient() {
     <div className="space-y-8">
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#D6AD60]/35 bg-[#101817]/90 p-6 shadow-xl"
+        className="rounded-2xl border border-[#D6AD60]/35 bg-[#101817]/90 p-4 shadow-xl sm:p-6"
       >
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
@@ -163,7 +163,7 @@ export function ProjectTrackerClient() {
               value={referenceId}
               onChange={(e) => setReferenceId(e.target.value)}
               placeholder="TW27-PRJ-XXXXXX"
-              className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
             />
           </div>
           <div>
@@ -175,7 +175,7 @@ export function ProjectTrackerClient() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="participant@example.edu"
-              className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
             />
           </div>
           <div>
@@ -187,7 +187,7 @@ export function ProjectTrackerClient() {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder="Paste token if saved"
-              className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
             />
           </div>
         </div>
@@ -195,7 +195,7 @@ export function ProjectTrackerClient() {
           <button
             type="submit"
             disabled={loading}
-            className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919] hover:bg-[#F2CC65] disabled:opacity-50"
+            className="font-wizarding inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919] hover:bg-[#F2CC65] disabled:opacity-50 sm:w-auto"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -222,16 +222,16 @@ export function ProjectTrackerClient() {
       )}
 
       {project && (
-        <div className="space-y-6 rounded-2xl border border-[#D6AD60]/40 bg-[#101817]/95 p-6 shadow-2xl sm:p-8">
+        <div className="space-y-6 rounded-2xl border border-[#D6AD60]/40 bg-[#101817]/95 p-4 shadow-2xl sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
-            <div>
+            <div className="min-w-0">
               <span className="font-mono text-xs font-semibold text-[#D6AD60]">
                 {project.referenceId}
               </span>
-              <h2 className="font-display mt-1 text-2xl font-bold text-[#F4EBD5]">
+              <h2 className="font-display mt-1 break-words text-xl font-bold text-[#F4EBD5] sm:text-2xl">
                 {project.projectName}
               </h2>
-              <p className="mt-1 text-sm text-[#BFC8C4]">
+              <p className="mt-1 break-words text-sm text-[#BFC8C4]">
                 {project.participant.fullName} • {project.participant.collegeName}
               </p>
             </div>
@@ -332,7 +332,7 @@ export function ProjectTrackerClient() {
                 required
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                className="w-full rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-sm text-white"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-base text-white sm:text-sm"
               />
               <textarea
                 rows={3}
@@ -340,7 +340,7 @@ export function ProjectTrackerClient() {
                 minLength={20}
                 value={editDesc}
                 onChange={(e) => setEditDesc(e.target.value)}
-                className="w-full rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-sm text-white"
+                className="w-full rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-base text-white sm:text-sm"
               />
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
@@ -348,20 +348,20 @@ export function ProjectTrackerClient() {
                   value={editDemo}
                   onChange={(e) => setEditDemo(e.target.value)}
                   placeholder="Demo URL"
-                  className="rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-sm text-white"
+                  className="min-h-[44px] rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-base text-white sm:text-sm"
                 />
                 <input
                   type="url"
                   value={editGitHub}
                   onChange={(e) => setEditGitHub(e.target.value)}
                   placeholder="GitHub URL"
-                  className="rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-sm text-white"
+                  className="min-h-[44px] rounded-lg border border-white/15 bg-[#101817] px-3 py-2 text-base text-white sm:text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="font-wizarding rounded-lg bg-[#D6AD60] px-5 py-2 text-sm font-bold text-[#191919]"
+                className="font-wizarding inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#D6AD60] px-5 py-2 text-sm font-bold text-[#191919] sm:w-auto"
               >
                 Resubmit for Review
               </button>

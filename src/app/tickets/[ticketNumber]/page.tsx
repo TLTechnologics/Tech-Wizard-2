@@ -39,7 +39,7 @@ export default async function SingleTicketPage({
     return (
       <div className="min-h-screen bg-[#0B192C] text-[#F4EBD5]">
         <PublicNavbar forceSolid />
-        <main className="mx-auto max-w-2xl px-4 pt-32 pb-24 text-center">
+        <main className="mx-auto max-w-2xl px-4 pt-24 pb-16 text-center sm:pt-32 sm:pb-24">
           <h1 className="font-display text-2xl font-bold text-[#F2CC65]">
             Ticket Not Found
           </h1>
@@ -48,7 +48,7 @@ export default async function SingleTicketPage({
           </p>
           <Link
             href="/tickets"
-            className="mt-6 inline-block rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919]"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919]"
           >
             Go to Visitor Tickets
           </Link>
@@ -74,7 +74,7 @@ export default async function SingleTicketPage({
     return (
       <div className="min-h-screen bg-[#0B192C] text-[#F4EBD5]">
         <PublicNavbar forceSolid />
-        <main className="mx-auto max-w-xl px-4 pt-32 pb-24 text-center">
+        <main className="mx-auto max-w-xl px-4 pt-24 pb-16 text-center sm:pt-32 sm:pb-24">
           <h1 className="font-display text-2xl font-bold text-[#F2CC65]">
             Verify Email to View Pass
           </h1>
@@ -84,9 +84,9 @@ export default async function SingleTicketPage({
           </p>
           <Link
             href="/tickets#lookup"
-            className="mt-6 inline-block rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919]"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#D6AD60] px-5 py-2.5 text-sm font-bold text-[#191919]"
           >
-            Verify & Open Pass
+            Verify &amp; Open Pass
           </Link>
         </main>
         <PublicFooter settings={settings} />
@@ -110,7 +110,7 @@ export default async function SingleTicketPage({
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A192F] via-[#102B4C] to-[#0B192C] text-[#F4EBD5]">
       <PublicNavbar forceSolid />
-      <main className="mx-auto max-w-4xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-4xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8">
         <TicketInvitationCard
           ticket={{
             ticketNumber: ticket.ticketNumber,

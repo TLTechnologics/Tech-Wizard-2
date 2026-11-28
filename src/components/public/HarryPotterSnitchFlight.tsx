@@ -424,7 +424,8 @@ export function HarryPotterSnitchFlight() {
 
     let viewportW = window.innerWidth;
     let viewportH = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let isCompactViewport = viewportW < 768;
+    let dpr = isCompactViewport ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d", { alpha: true }) ?? null;
@@ -432,7 +433,8 @@ export function HarryPotterSnitchFlight() {
     const syncCanvasSize = () => {
       viewportW = window.innerWidth;
       viewportH = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      isCompactViewport = viewportW < 768;
+      dpr = isCompactViewport ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       if (canvas) {
         canvas.width = Math.round(viewportW * dpr);
         canvas.height = Math.round(viewportH * dpr);
@@ -516,7 +518,8 @@ export function HarryPotterSnitchFlight() {
       alpha: number,
       kind: TrailParticle["kind"]
     ) => {
-      if (particles.length >= MAX_PARTICLES) {
+      const cap = isCompactViewport ? 14 : MAX_PARTICLES;
+      if (particles.length >= cap) {
         particles.shift();
       }
       particles.push({ x, y, vx, vy, radius, life: 0, maxLife, alpha, kind });
@@ -810,7 +813,8 @@ export function HarryPotterSnitchFlight() {
         }
 
         // Emit subtle golden trail particles (Snitch + broom tail)
-        if (now - lastEmitPerf >= 45 && rawT > 0.03 && rawT < 0.96) {
+        const emitIntervalMs = isCompactViewport ? 90 : 45;
+        if (now - lastEmitPerf >= emitIntervalMs && rawT > 0.03 && rawT < 0.96) {
           lastEmitPerf = now;
           if (catchBlend < 0.8) {
             spawnParticle(

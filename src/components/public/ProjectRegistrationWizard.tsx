@@ -299,18 +299,18 @@ export function ProjectRegistrationWizard({
   return (
     <div className="space-y-8">
       {/* Stepper Header */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
-          { num: 1, label: "Participant Registration" },
-          { num: 2, label: "Project Submission" },
-          { num: 3, label: "Confirmation & Status" },
+          { num: 1, label: "Participant Profile", desktopLabel: "Participant Registration" },
+          { num: 2, label: "Project Details", desktopLabel: "Project Submission" },
+          { num: 3, label: "Confirmation", desktopLabel: "Confirmation & Status" },
         ].map((item) => {
           const active = step === item.num;
           const completed = step > item.num;
           return (
             <div
               key={item.num}
-              className={`rounded-xl border px-3 py-3 text-center transition-colors ${
+              className={`rounded-xl border px-2 py-2.5 text-center transition-colors sm:px-3 sm:py-3 ${
                 active
                   ? "border-[#E4B83F] bg-[#1B5E46]/70 text-[#F4EBD5]"
                   : completed
@@ -318,11 +318,14 @@ export function ProjectRegistrationWizard({
                     : "border-white/10 bg-[#101817]/60 text-[#E8EDF4]/50"
               }`}
             >
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-[#F2CC65]">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#F2CC65] sm:text-[11px]">
                 Step {item.num}
               </span>
-              <span className="mt-0.5 block text-xs font-semibold sm:text-sm">
+              <span className="mt-0.5 block text-[11px] leading-tight font-semibold sm:hidden">
                 {item.label}
+              </span>
+              <span className="mt-0.5 hidden text-xs font-semibold sm:block sm:text-sm">
+                {item.desktopLabel}
               </span>
             </div>
           );
@@ -343,7 +346,7 @@ export function ProjectRegistrationWizard({
       {step === 1 && (
         <form
           onSubmit={handleStep1Submit}
-          className="space-y-6 rounded-2xl border border-[#BFC8C4]/25 bg-[#101817]/90 p-6 shadow-xl sm:p-8"
+          className="space-y-6 rounded-2xl border border-[#BFC8C4]/25 bg-[#101817]/90 p-4 shadow-xl sm:p-8"
         >
           <div>
             <h2 className="font-display text-xl font-bold text-[#F4EBD5]">
@@ -355,7 +358,7 @@ export function ProjectRegistrationWizard({
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#BFC8C4]">
                 Full Name *
@@ -366,7 +369,7 @@ export function ProjectRegistrationWizard({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Aarav Patel"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -380,7 +383,7 @@ export function ProjectRegistrationWizard({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="aarav@example.edu"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -394,7 +397,7 @@ export function ProjectRegistrationWizard({
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
                 placeholder="+91 98765 43210"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -418,7 +421,7 @@ export function ProjectRegistrationWizard({
                     setCollegeName("");
                   }
                 }}
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               >
                 <option value="LJCCA">LJCCA Student</option>
                 <option value="EXTERNAL">External College Student</option>
@@ -435,7 +438,7 @@ export function ProjectRegistrationWizard({
                 value={collegeName}
                 onChange={(e) => setCollegeName(e.target.value)}
                 placeholder="Enter your college name"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -449,7 +452,7 @@ export function ProjectRegistrationWizard({
                 value={courseDepartment}
                 onChange={(e) => setCourseDepartment(e.target.value)}
                 placeholder="e.g. BCA / MCA / B.Sc IT"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -463,7 +466,7 @@ export function ProjectRegistrationWizard({
                 value={semesterYear}
                 onChange={(e) => setSemesterYear(e.target.value)}
                 placeholder="e.g. Semester 4 / 2nd Year"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -476,25 +479,25 @@ export function ProjectRegistrationWizard({
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
                 placeholder="Enrollment or Roll Number"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+          <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               href="/track"
-              className="text-xs font-medium text-[#D6AD60] hover:underline"
+              className="inline-flex min-h-[40px] items-center justify-center text-xs font-medium text-[#D6AD60] hover:underline sm:justify-start"
             >
               Already submitted a project? Track status →
             </Link>
             <button
               type="submit"
               disabled={loading}
-              className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
+              className="font-wizarding inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              Save & Continue to Project Details
+              Save &amp; Continue to Project Details
             </button>
           </div>
         </form>
@@ -504,27 +507,27 @@ export function ProjectRegistrationWizard({
       {step === 2 && (
         <form
           onSubmit={handleStep2Submit}
-          className="space-y-6 rounded-2xl border border-[#BFC8C4]/25 bg-[#101817]/90 p-6 shadow-xl sm:p-8"
+          className="space-y-6 rounded-2xl border border-[#BFC8C4]/25 bg-[#101817]/90 p-4 shadow-xl sm:p-8"
         >
-          <div className="flex items-start justify-between gap-4">
-            <div>
+          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+            <div className="min-w-0">
               <h2 className="font-display text-xl font-bold text-[#F4EBD5]">
                 Step 2 — Project Submission
               </h2>
-              <p className="mt-1 text-sm text-[#BFC8C4]">
+              <p className="mt-1 break-words text-sm text-[#BFC8C4]">
                 Registered Participant: <strong className="text-[#F4EBD5]">{fullName}</strong> ({email})
               </p>
             </div>
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-[#BFC8C4] hover:bg-white/10"
+              className="min-h-[40px] rounded-lg border border-white/15 px-3.5 py-1.5 text-xs text-[#BFC8C4] hover:bg-white/10"
             >
               Edit Profile
             </button>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#BFC8C4]">
                 Project Name *
@@ -535,7 +538,7 @@ export function ProjectRegistrationWizard({
                 value={projectName}
                 onChange={(e) => setProjectName(e.target.value)}
                 placeholder="e.g. Campus Energy Sentinel"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -546,7 +549,7 @@ export function ProjectRegistrationWizard({
               <select
                 value={projectCategory}
                 onChange={(e) => setProjectCategory(e.target.value)}
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               >
                 {PROJECT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -567,7 +570,7 @@ export function ProjectRegistrationWizard({
                 value={projectDescription}
                 onChange={(e) => setProjectDescription(e.target.value)}
                 placeholder="Describe the problem you solve, how your solution works, and what visitors will see live at Tech Gallery..."
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -588,12 +591,12 @@ export function ProjectRegistrationWizard({
                     }
                   }}
                   placeholder="Next.js, PostgreSQL, Python, ESP32..."
-                  className="flex-1 rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => addTechnology(techInput)}
-                  className="rounded-lg border border-[#D6AD60]/50 px-4 text-xs font-semibold text-[#F2CC65] hover:bg-[#D6AD60]/10"
+                  className="min-h-[44px] shrink-0 rounded-lg border border-[#D6AD60]/50 px-4 text-xs font-semibold text-[#F2CC65] hover:bg-[#D6AD60]/10"
                 >
                   Add
                 </button>
@@ -764,9 +767,9 @@ export function ProjectRegistrationWizard({
                 Project Thumbnail (PNG / JPEG / WebP, max 5 MB)
               </label>
               <div className="flex flex-wrap items-center gap-4">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#D6AD60]/50 bg-[#0B1413] px-4 py-3 text-xs font-semibold text-[#F2CC65] hover:bg-[#123B30]/40">
-                  <ImagePlus className="h-4 w-4" />
-                  <span>
+                <label className="inline-flex min-h-[44px] w-full max-w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#D6AD60]/50 bg-[#0B1413] px-4 py-3 text-xs font-semibold text-[#F2CC65] hover:bg-[#123B30]/40 sm:w-auto">
+                  <ImagePlus className="h-4 w-4 shrink-0" />
+                  <span className="max-w-[220px] truncate">
                     {thumbnailFile ? thumbnailFile.name : "Upload Project Preview"}
                   </span>
                   <input
@@ -796,7 +799,7 @@ export function ProjectRegistrationWizard({
                 value={demoUrl}
                 onChange={(e) => setDemoUrl(e.target.value)}
                 placeholder="https://your-demo.example"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -809,7 +812,7 @@ export function ProjectRegistrationWizard({
                 value={githubUrl}
                 onChange={(e) => setGithubUrl(e.target.value)}
                 placeholder="https://github.com/org/repo"
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -822,7 +825,7 @@ export function ProjectRegistrationWizard({
                 value={additionalNotes}
                 onChange={(e) => setAdditionalNotes(e.target.value)}
                 placeholder="Any special booth or demonstration requirements..."
-                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+                className="w-full rounded-lg border border-white/15 bg-[#0B1413] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
               />
             </div>
           </div>
@@ -831,7 +834,7 @@ export function ProjectRegistrationWizard({
             <button
               type="submit"
               disabled={loading}
-              className="font-wizarding inline-flex items-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50"
+              className="font-wizarding inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#D6AD60] px-6 py-2.5 text-sm font-bold text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-50 sm:w-auto"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               Submit Project for Review
@@ -842,7 +845,7 @@ export function ProjectRegistrationWizard({
 
       {/* STEP 3 */}
       {step === 3 && confirmation && (
-        <div className="rounded-2xl border-2 border-[#D6AD60] bg-[#101817]/95 p-6 shadow-2xl sm:p-8">
+        <div className="rounded-2xl border-2 border-[#D6AD60] bg-[#101817]/95 p-4 shadow-2xl sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-8 w-8 text-emerald-400" />

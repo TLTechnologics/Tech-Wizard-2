@@ -13,11 +13,11 @@ import {
   Menu,
   MessageSquare,
   QrCode,
-  Shield,
   Users,
   UserCheck,
   X,
 } from "lucide-react";
+import { TechWizardLogo } from "@/components/public/TechWizardLogo";
 
 export interface AdminNavUser {
   id: string;
@@ -115,9 +115,7 @@ export function AdminShell({
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-[#0F172A] lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-slate-800 px-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#D6AD60]/15 text-[#D6AD60] ring-1 ring-[#D6AD60]/40">
-            <Shield className="h-4 w-4" />
-          </div>
+          <TechWizardLogo size="xs" />
           <div>
             <p className="text-sm font-bold tracking-wide text-slate-100">
               TECH WIZARD
@@ -199,13 +197,17 @@ export function AdminShell({
           />
           <aside className="relative z-10 flex w-64 flex-col bg-[#0F172A] shadow-2xl">
             <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
-              <span className="text-sm font-bold text-slate-100">
-                TECH WIZARD Admin
-              </span>
+              <div className="flex items-center gap-2">
+                <TechWizardLogo size="xs" />
+                <span className="text-sm font-bold text-slate-100">
+                  TECH WIZARD Admin
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="rounded p-1 text-slate-400 hover:text-white"
+                aria-label="Close admin menu"
+                className="inline-flex h-10 w-10 items-center justify-center rounded p-1 text-slate-400 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>

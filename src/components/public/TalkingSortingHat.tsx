@@ -48,6 +48,7 @@ interface SpeechRecognitionInstance {
 
 export function TalkingSortingHat() {
   const [open, setOpen] = useState(false);
+  const [dockActive, setDockActive] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -77,6 +78,12 @@ export function TalkingSortingHat() {
       webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
     };
     setMicSupported(Boolean(win.SpeechRecognition || win.webkitSpeechRecognition));
+    const onDockToggle = (e: Event) => {
+      const detail = (e as CustomEvent<{ active?: boolean }>).detail;
+      setDockActive(Boolean(detail?.active));
+    };
+    window.addEventListener("tw:mobile-dock-toggle", onDockToggle);
+    return () => window.removeEventListener("tw:mobile-dock-toggle", onDockToggle);
   }, []);
 
   useEffect(() => {
@@ -258,19 +265,25 @@ export function TalkingSortingHat() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
+    <div
+      className={`fixed right-[max(0.875rem,env(safe-area-inset-right))] z-[48] transition-[bottom] duration-200 lg:bottom-5 lg:right-5 ${
+        dockActive && !open
+          ? "bottom-[calc(5.25rem+env(safe-area-inset-bottom))]"
+          : "bottom-[max(1rem,env(safe-area-inset-bottom))]"
+      }`}
+    >
       {/* Floating Launcher */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open Talking Enchanted Hat Guide"
-          className="group flex items-center gap-3 rounded-full border border-[#D6AD60]/60 bg-[#102B4C] px-4 py-2.5 text-left shadow-xl transition-transform hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-[#D6AD60]"
+          className="group flex min-h-[44px] items-center gap-3 rounded-full border border-[#D6AD60]/60 bg-[#102B4C] p-1.5 text-left shadow-xl transition-transform hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-[#D6AD60] lg:px-4 lg:py-2.5"
         >
           <div className="animate-hat-float relative flex h-10 w-10 items-center justify-center rounded-full bg-[#740F20] ring-1 ring-[#D6AD60]/60">
             <SortingHatSvg className="h-7 w-7" speaking={isSpeaking} />
           </div>
-          <div className="hidden pr-1 sm:block">
+          <div className="hidden pr-1 lg:block">
             <p className="font-wizarding text-xs font-semibold tracking-wider text-[#F2CC65]">
               Enchanted Hat
             </p>
@@ -285,7 +298,7 @@ export function TalkingSortingHat() {
           role="dialog"
           data-hat-dialog="true"
           aria-label="Enchanted Hat Event Guide"
-          className="flex h-[min(540px,82vh)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[#D6AD60]/50 bg-[#0B192C] text-[#E8EDF4] shadow-2xl"
+          className="flex h-[min(540px,80dvh)] w-[min(390px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-[#D6AD60]/50 bg-[#0B192C] text-[#E8EDF4] shadow-2xl"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#D6AD60]/25 bg-gradient-to-r from-[#740F20] via-[#481226] to-[#102B4C] px-4 py-3">
@@ -450,13 +463,13 @@ export function TalkingSortingHat() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about schedule, tickets, projects..."
-              className="flex-1 rounded-lg border border-white/15 bg-[#102B4C]/40 px-3 py-2 text-sm text-white placeholder:text-white/45 focus:border-[#D6AD60] focus:outline-none"
+              className="min-h-[42px] min-w-0 flex-1 rounded-lg border border-white/15 bg-[#102B4C]/40 px-3 py-2 text-base text-white placeholder:text-white/45 focus:border-[#D6AD60] focus:outline-none sm:text-sm"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send question"
-              className="rounded-lg bg-[#D6AD60] p-2 text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-45"
+              className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg bg-[#D6AD60] text-[#191919] transition-colors hover:bg-[#F2CC65] disabled:opacity-45"
             >
               <Send className="h-4 w-4" />
             </button>

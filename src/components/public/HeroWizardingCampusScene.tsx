@@ -39,14 +39,14 @@ export function getHogwartsWidthPx(vw: number): number {
   if (vw >= 1280) return 385;
   if (vw >= 1024) return 340;
   if (vw >= 640) return 256;
-  return 170;
+  return Math.round(Math.max(155, Math.min(210, vw * 0.48)));
 }
 
 export function getLjccaWidthPx(vw: number): number {
   if (vw >= 1280) return Math.min(vw * 0.65, 955);
   if (vw >= 1024) return Math.min(vw * 0.63, 955);
   if (vw >= 640) return Math.min(vw * 0.7, 575);
-  return Math.min(vw * 0.76, 335);
+  return Math.min(vw * 0.84, 365);
 }
 
 /** Exact viewport pixel center of LJCCA's ground-floor entrance under the awning. */
@@ -56,7 +56,7 @@ export function getLjccaPortalAnchor(
 ): { doorX: number; doorY: number } {
   const w = getLjccaWidthPx(vw);
   const h = w * (460 / 640);
-  const rightPct = vw < 640 ? -0.02 : -0.015;
+  const rightPct = vw < 640 ? -0.04 : -0.015;
   const left = vw * (1 - rightPct) - w;
   const top = vh - h;
   return {
@@ -70,7 +70,7 @@ export function WizardingSkyBackdrop() {
   return (
     <>
       {/* Subtle atmospheric moonlight source (baked radial halo avoids expensive CSS box-shadow blur) */}
-      <div className="absolute right-[8%] top-[8%] h-28 w-28 rounded-full bg-[radial-gradient(circle_at_35%_35%,#EEF4FC_0%,#C6D6EA_46%,#4A668A_92%,transparent_100%)] opacity-45 sm:h-36 sm:w-36 lg:right-[10%] lg:top-[9%]" />
+      <div className="absolute right-[6%] top-[10%] h-24 w-24 rounded-full bg-[radial-gradient(circle_at_35%_35%,#EEF4FC_0%,#C6D6EA_46%,#4A668A_92%,transparent_100%)] opacity-50 sm:right-[8%] sm:top-[8%] sm:h-36 sm:w-36 lg:right-[10%] lg:top-[9%]" />
 
       {/* Atmospheric blue sky depth haze */}
       <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#071222] via-[#0C1F38]/75 to-transparent" />
@@ -107,7 +107,7 @@ export function WizardingSkyBackdrop() {
 /** Shared enlarged distant Hogwarts Castle grounded in mountain mist. */
 export function HogwartsCastleLayer({ idPrefix = "tw" }: { idPrefix?: string }) {
   return (
-    <div className="absolute bottom-0 left-0 w-[170px] opacity-85 sm:w-[256px] lg:w-[340px] xl:w-[385px]">
+    <div className="absolute bottom-0 left-0 w-[48vw] min-w-[155px] max-w-[210px] opacity-90 sm:w-[256px] sm:min-w-0 sm:max-w-none sm:opacity-85 lg:w-[340px] xl:w-[385px]">
       <svg
         viewBox="0 0 380 285"
         fill="none"
@@ -235,7 +235,7 @@ export function LjccaSilhouetteLayer({
   const signAngleDeg = (Math.atan2(38 - 84, 510 - 228) * 180) / Math.PI;
 
   return (
-    <div className="absolute bottom-0 right-[-2%] w-[76vw] max-w-[335px] sm:right-[-1.5%] sm:w-[70vw] sm:max-w-[575px] lg:right-[-1.5%] lg:w-[63vw] xl:w-[65vw] lg:max-w-[955px]">
+    <div className="absolute bottom-0 right-[-4%] w-[84vw] max-w-[365px] sm:right-[-1.5%] sm:w-[70vw] sm:max-w-[575px] lg:right-[-1.5%] lg:w-[63vw] xl:w-[65vw] lg:max-w-[955px]">
       {/* Soft atmospheric backlight & depth glow behind the silhouette (radial gradient avoids expensive blur-3xl GPU pass) */}
       <div className="absolute inset-x-[2%] bottom-0 top-[2%] rounded-full bg-[radial-gradient(ellipse_at_60%_52%,rgba(54,98,148,0.28)_0%,rgba(22,48,82,0.12)_52%,transparent_78%)]" />
 
@@ -848,7 +848,7 @@ export function HeroWizardingCampusScene() {
       <HogwartsCastleLayer idPrefix="tw-hero" />
 
       {/* Flying Ford Anglia Silhouette hovering near LJCCA */}
-      <div className="animate-anglia-float absolute bottom-[174px] left-[6%] w-[114px] sm:bottom-[180px] sm:left-[10%] sm:w-[146px] lg:bottom-auto lg:left-[8.5%] lg:top-[31%] lg:w-[166px] xl:left-[10.5%] xl:top-[30.5%] xl:w-[184px]">
+      <div className="animate-anglia-float absolute bottom-[136px] left-[5%] w-[116px] min-[400px]:bottom-[152px] min-[400px]:w-[128px] sm:bottom-[180px] sm:left-[10%] sm:w-[146px] lg:bottom-auto lg:left-[8.5%] lg:top-[31%] lg:w-[166px] xl:left-[10.5%] xl:top-[30.5%] xl:w-[184px]">
         <div className="relative">
           <div className="pointer-events-none absolute inset-[4%] rounded-full bg-[radial-gradient(ellipse_at_54%_50%,rgba(48,88,136,0.22)_0%,rgba(22,48,82,0.09)_55%,transparent_78%)]" />
           <span className="animate-exhaust-1 absolute left-[11%] top-[71%] h-1.5 w-2.5 rounded-full bg-[radial-gradient(circle,rgba(155,188,224,0.32)_0%,transparent_75%)]" />

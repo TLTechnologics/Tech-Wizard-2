@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Loader2, Lock, Shield } from "lucide-react";
+import { AlertCircle, Loader2, Lock } from "lucide-react";
+import { TechWizardLogo } from "@/components/public/TechWizardLogo";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -48,13 +49,11 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B1220] px-4 text-slate-100">
-      <div className="w-full max-w-md rounded-xl border border-slate-800 bg-[#0F172A] p-8 shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-[#0B1220] px-4 py-8 text-slate-100">
+      <div className="w-full max-w-md rounded-xl border border-slate-800 bg-[#0F172A] p-5 shadow-2xl sm:p-8">
         <div className="flex items-center gap-3 border-b border-slate-800 pb-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D6AD60]/15 text-[#D6AD60] ring-1 ring-[#D6AD60]/40">
-            <Shield className="h-5 w-5" />
-          </div>
-          <div>
+          <TechWizardLogo size="md" eager />
+          <div className="min-w-0">
             <h1 className="text-lg font-bold tracking-tight text-white">
               TECH WIZARD 2027
             </h1>
@@ -86,7 +85,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@techwizard-ljcca.example"
-              className="w-full rounded-lg border border-slate-700 bg-[#0B1220] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-slate-700 bg-[#0B1220] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -101,14 +100,14 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-lg border border-slate-700 bg-[#0B1220] px-3.5 py-2.5 text-sm text-white focus:border-[#D6AD60] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-slate-700 bg-[#0B1220] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D6AD60] py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#E4B83F] disabled:opacity-50"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#D6AD60] py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#E4B83F] disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />

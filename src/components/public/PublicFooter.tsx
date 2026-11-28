@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import type { PublicSiteSettings } from "@/lib/settings";
+import { TechWizardLogo } from "@/components/public/TechWizardLogo";
 
 export function PublicFooter({
   settings,
@@ -24,24 +25,22 @@ export function PublicFooter({
         className={
           compactBoard
             ? "mx-auto px-1 py-1"
-            : "mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+            : "mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
         }
       >
         <div
           className={
             compactBoard
               ? "grid gap-5 sm:grid-cols-2"
-              : "grid gap-10 md:grid-cols-2 lg:grid-cols-4"
+              : "grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
           }
         >
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6AD60]/50 bg-[#191919] text-[#D6AD60]">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <div>
-                <h3 className="font-display text-base font-bold tracking-[0.04em] text-[#F4EBD5]">
+          <div className="min-w-0 lg:col-span-1">
+            <div className="flex items-center gap-3">
+              <TechWizardLogo size={compactBoard ? "md" : "lg"} />
+              <div className="min-w-0">
+                <h3 className="font-display text-base font-bold tracking-[0.04em] text-[#F4EBD5] sm:text-lg">
                   TECH WIZARD 2027
                 </h3>
                 <p className="font-serif-accent text-sm italic text-[#D6AD60]">
@@ -56,7 +55,7 @@ export function PublicFooter({
               <strong className="mt-1 block text-base text-[#F4EBD5]">
                 LJCCA | AiRA Lab
               </strong>
-              <span className="mt-1 block text-xs text-[#E8EDF4]/70">
+              <span className="mt-1 block text-xs leading-relaxed text-[#E8EDF4]/70 sm:text-[13px]">
                 LJ College of Computer Application (LJCCA) and AiRA Lab. Seven
                 days of workshops, hackathons, and student innovation.
               </span>
@@ -64,59 +63,79 @@ export function PublicFooter({
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="min-w-0">
             <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
               Quick Links
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#E8EDF4]/80">
+            <ul className="mt-3 space-y-1.5 text-sm text-[#E8EDF4]/85 sm:mt-4 sm:space-y-2">
               <li>
-                <Link href="/#about" className="hover:text-[#F2CC65]">
+                <Link
+                  href="/#about"
+                  className="inline-flex min-h-[36px] items-center hover:text-[#F2CC65]"
+                >
                   About Tech Wizard
                 </Link>
               </li>
               <li>
-                <Link href="/#schedule" className="hover:text-[#F2CC65]">
+                <Link
+                  href="/#schedule"
+                  className="inline-flex min-h-[36px] items-center hover:text-[#F2CC65]"
+                >
                   7-Day Official Schedule
                 </Link>
               </li>
               <li>
-                <Link href="/#workshops" className="hover:text-[#F2CC65]">
-                  Workshops & Hackathons
+                <Link
+                  href="/#workshops"
+                  className="inline-flex min-h-[36px] items-center hover:text-[#F2CC65]"
+                >
+                  Workshops &amp; Hackathons
                 </Link>
               </li>
               <li>
-                <Link href="/register-project" className="hover:text-[#F2CC65]">
+                <Link
+                  href="/register-project"
+                  className="inline-flex min-h-[36px] items-center hover:text-[#F2CC65]"
+                >
                   Register Your Project
                 </Link>
               </li>
               <li>
-                <Link href="/track" className="hover:text-[#F2CC65]">
+                <Link
+                  href="/track"
+                  className="inline-flex min-h-[36px] items-center hover:text-[#F2CC65]"
+                >
                   Track Project Submission
                 </Link>
               </li>
               <li>
-                <Link href="/tickets" className="hover:text-[#F2CC65]">
-                  Get Visitor Tickets (21 & 22 Jan)
+                <Link
+                  href="/tickets"
+                  className="inline-flex min-h-[36px] items-center hover:text-[#F2CC65]"
+                >
+                  Get Visitor Tickets (21 &amp; 22 Jan)
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact Details (Admin Configurable) */}
-          <div>
+          <div className="min-w-0">
             <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
-              Contact & Venue
+              Contact &amp; Venue
             </h4>
-            <ul className="mt-4 space-y-3 text-sm text-[#E8EDF4]/80">
+            <ul className="mt-3.5 space-y-3 text-sm text-[#E8EDF4]/85 sm:mt-4">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D6AD60]" />
-                <span>{settings.eventLocation}</span>
+                <span className="min-w-0 break-words leading-snug">
+                  {settings.eventLocation}
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#D6AD60]" />
                 <a
                   href={`mailto:${settings.contactEmail}`}
-                  className="hover:text-[#F2CC65]"
+                  className="min-w-0 break-all py-1 hover:text-[#F2CC65]"
                 >
                   {settings.contactEmail}
                 </a>
@@ -125,7 +144,7 @@ export function PublicFooter({
                 <Phone className="h-4 w-4 shrink-0 text-[#D6AD60]" />
                 <a
                   href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`}
-                  className="hover:text-[#F2CC65]"
+                  className="py-1 hover:text-[#F2CC65]"
                 >
                   {settings.contactPhone}
                 </a>
@@ -134,17 +153,17 @@ export function PublicFooter({
           </div>
 
           {/* Social & Portals */}
-          <div>
+          <div className="min-w-0">
             <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
-              Connect & Portals
+              Connect &amp; Portals
             </h4>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap gap-2.5 sm:mt-4">
               {settings.instagramUrl && (
                 <a
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/15 bg-[#191919] px-3 py-1.5 text-xs text-[#E8EDF4]/85 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
                 >
                   Instagram
                 </a>
@@ -154,7 +173,7 @@ export function PublicFooter({
                   href={settings.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/15 bg-[#191919] px-3 py-1.5 text-xs text-[#E8EDF4]/85 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
                 >
                   LinkedIn
                 </a>
@@ -164,7 +183,7 @@ export function PublicFooter({
                   href={settings.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/15 bg-[#191919] px-3 py-1.5 text-xs text-[#E8EDF4]/85 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
                 >
                   GitHub
                 </a>
@@ -174,30 +193,30 @@ export function PublicFooter({
                   href={settings.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/15 bg-[#191919] px-3 py-1.5 text-xs text-[#E8EDF4]/85 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
                 >
                   LJCCA
                 </a>
               )}
             </div>
-            <div className="mt-6 border-t border-white/10 pt-4">
+            <div className="mt-5 border-t border-white/10 pt-4 sm:mt-6">
               <Link
                 href="/admin/login"
-                className="text-xs text-[#E8EDF4]/50 transition-colors hover:text-[#D6AD60]"
+                className="inline-flex min-h-[36px] items-center text-xs text-[#E8EDF4]/60 transition-colors hover:text-[#D6AD60]"
               >
-                Organizer & Staff Dashboard →
+                Organizer &amp; Staff Dashboard →
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-[#E8EDF4]/60 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-5 text-center text-xs text-[#E8EDF4]/60 sm:mt-12 sm:flex-row sm:pt-6 sm:text-left">
           <p>
             © 2027 TECH WIZARD • Hosted &amp; Organized by LJCCA and AiRA Lab.
           </p>
-          <p className="text-[11px] text-[#E8EDF4]/45">
+          <p className="text-[11px] text-[#E8EDF4]/50">
             Website Designed &amp; Developed by{" "}
-            <span className="font-medium text-[#E8EDF4]/60">
+            <span className="font-medium text-[#E8EDF4]/65">
               TL TECHNOLOGICS
             </span>
           </p>

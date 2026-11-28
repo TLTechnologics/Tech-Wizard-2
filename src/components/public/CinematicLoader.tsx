@@ -9,6 +9,7 @@ import {
   getHogwartsWidthPx,
   getLjccaWidthPx,
 } from "@/components/public/HeroWizardingCampusScene";
+import { TechWizardLogo } from "@/components/public/TechWizardLogo";
 
 // Tracks whether the cinematic intro has completed during this page load/refresh.
 // Intentionally kept in-memory (not sessionStorage) so browser open and refresh both play it.
@@ -74,6 +75,14 @@ export function CinematicLoader() {
   useEffect(() => {
     if (!visible) return;
 
+    // Skip intro blocker immediately when navigating directly to a section (e.g. /#about)
+    const initialHash = window.location.hash.replace(/^#/, "");
+    if (initialHash && initialHash !== "home") {
+      hasPlayedIntroThisLoad = true;
+      setVisible(false);
+      return;
+    }
+
     const heroEl = document.getElementById("home");
     const syncStageHeight = () => {
       if (heroEl) {
@@ -128,7 +137,7 @@ export function CinematicLoader() {
       const ljccaW = getLjccaWidthPx(vw);
       const ljccaScale = ljccaW / 640;
       const ljccaH = 460 * ljccaScale;
-      const ljccaLeft = vw * (vw < 640 ? 1.02 : 1.015) - ljccaW;
+      const ljccaLeft = vw * (vw < 640 ? 1.04 : 1.015) - ljccaW;
       const towerLeftX = ljccaLeft + 228 * ljccaScale;
       const towerTopY = stageH - ljccaH + 84 * ljccaScale;
 
@@ -264,7 +273,7 @@ export function CinematicLoader() {
       aria-label="Opening Wizarding Campus Scene"
       aria-busy={!fadingOut}
       role="status"
-      className={`fixed inset-0 z-[70] flex h-screen w-screen flex-col overflow-hidden bg-gradient-to-b from-[#071222] via-[#0F2747] to-[#0B1D36] select-none transition-opacity duration-700 ease-out ${
+      className={`tw-svh-screen fixed inset-0 z-[70] flex w-screen flex-col overflow-hidden bg-gradient-to-b from-[#071222] via-[#0F2747] to-[#0B1D36] select-none transition-opacity duration-700 ease-out ${
         fadingOut ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"
       }`}
     >
@@ -275,6 +284,18 @@ export function CinematicLoader() {
       >
         <WizardingSkyBackdrop />
         <HogwartsCastleLayer idPrefix="tw-loader" />
+
+        {/* Official TECH WIZARD 2027 Shield Crest centered in upper twilight sky */}
+        <div className="pointer-events-none absolute inset-x-0 top-[14%] z-10 flex flex-col items-center justify-center sm:top-[16%]">
+          <div className="relative flex flex-col items-center">
+            <div className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(214,173,96,0.22)_0%,transparent_72%)]" />
+            <TechWizardLogo
+              size="xl"
+              eager
+              className="relative shadow-[0_8px_28px_rgba(0,0,0,0.65)]"
+            />
+          </div>
+        </div>
 
         {/* Flying Ford Anglia silhouette traveling from Hogwarts towards LJCCA */}
         <div

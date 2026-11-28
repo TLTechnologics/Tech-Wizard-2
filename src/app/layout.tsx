@@ -11,10 +11,6 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
 import "./globals.css";
 import { HarryPotterSnitchFlight } from "@/components/public/HarryPotterSnitchFlight";
 
@@ -34,6 +30,10 @@ export const metadata: Metadata = {
     "Student Hackathon",
   ],
   creator: "TL TECHNOLOGICS",
+  icons: {
+    icon: "/assets/images/tech-wizard-logo.png",
+    apple: "/assets/images/tech-wizard-logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",

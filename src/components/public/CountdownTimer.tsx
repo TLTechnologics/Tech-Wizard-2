@@ -61,17 +61,17 @@ export function CountdownTimer() {
   return (
     <div
       aria-label="Countdown to 18 January 2027"
-      className="inline-grid grid-cols-4 gap-2 sm:gap-3"
+      className="inline-grid grid-cols-4 gap-1.5 min-[390px]:gap-2.5 sm:gap-3"
     >
       {units.map((u) => (
         <div
           key={u.label}
-          className="flex min-w-[64px] flex-col items-center rounded-lg border border-[#D6AD60]/35 bg-[#09182C]/75 px-3 py-2.5 sm:min-w-[78px]"
+          className="flex min-w-[60px] flex-col items-center rounded-lg border border-[#D6AD60]/40 bg-[#09182C]/85 px-2 py-2 min-[375px]:min-w-[68px] min-[375px]:px-2.5 min-[390px]:min-w-[74px] min-[390px]:px-3 min-[390px]:py-2.5 sm:min-w-[78px]"
         >
-          <span className="font-wizarding text-xl font-bold tabular-nums text-[#F2CC65] sm:text-2xl">
+          <span className="font-wizarding text-lg font-bold tabular-nums text-[#F2CC65] min-[375px]:text-xl min-[390px]:text-2xl">
             {time ? String(u.value).padStart(2, "0") : "--"}
           </span>
-          <span className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-[#E8EDF4]/75">
+          <span className="mt-0.5 text-[9.5px] font-medium uppercase tracking-widest text-[#E8EDF4]/80 sm:text-[10px]">
             {u.label}
           </span>
         </div>

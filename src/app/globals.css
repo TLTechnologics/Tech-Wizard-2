@@ -59,6 +59,59 @@ body {
   background-color: #0b192c;
   color: #e8edf4;
   font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile-safe small viewport height with graceful 100vh fallback */
+.tw-svh-screen {
+  height: 100vh;
+  height: 100svh;
+}
+
+.tw-board-section {
+  top: 54%;
+  height: min(79svh, 620px);
+  width: 96vw;
+}
+
+@media (min-width: 640px) {
+  .tw-board-section {
+    top: 53%;
+    height: 82svh;
+    max-height: 760px;
+    width: 92vw;
+  }
+}
+
+/* Landscape mobile viewport ergonomics (e.g. 924x412, 844x390, 667x375) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .tw-hero-stage {
+    padding-top: max(4.25rem, calc(4rem + env(safe-area-inset-top))) !important;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom)) !important;
+    align-items: flex-start !important;
+  }
+  .tw-hero-ui {
+    padding-top: 0.25rem;
+    padding-bottom: 0.75rem;
+  }
+  .tw-hero-ui h1 {
+    font-size: clamp(2rem, 5.2vw, 3rem) !important;
+    margin-top: 0.35rem !important;
+  }
+  .tw-hero-badge-spacer {
+    margin-top: 0.35rem !important;
+  }
+  .tw-board-section {
+    top: calc(50% + 2rem);
+    height: calc(100svh - 4.75rem);
+    max-height: none;
+    width: 94vw;
+  }
+  .tw-board-teaser-inner {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    gap: 0.4rem;
+  }
 }
 
 /* Font utility classes */
@@ -235,9 +288,24 @@ body {
 [data-hero-idle="false"] .animate-exhaust-1,
 [data-hero-idle="false"] .animate-exhaust-2,
 [data-hero-idle="false"] .animate-exhaust-3,
+[data-hero-idle="false"] .animate-broom-ltr,
+[data-hero-idle="false"] .animate-broom-rtl,
 .tw-board-content[data-board-active="false"] .animate-candle-float,
 .tw-board-content[data-board-active="false"] .animate-flame {
   animation-play-state: paused !important;
+}
+
+/* Lighter shadows and crisp transition budgets on mobile viewports */
+@media (max-width: 767px) {
+  .animate-flame {
+    box-shadow: none !important;
+  }
+  .tw-board-content .tw-reveal-head,
+  .tw-board-content .tw-reveal-desc,
+  .tw-board-content .tw-reveal-card,
+  .tw-board-content .tw-reveal-cta {
+    transition-duration: 0.16s !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

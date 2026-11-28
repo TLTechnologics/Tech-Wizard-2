@@ -28,7 +28,7 @@ export function GoldenParticlesCanvas() {
     if (!ctx) return;
 
     const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 10 : 22;
+    const count = isMobile ? 7 : 22;
 
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
@@ -70,7 +70,14 @@ export function GoldenParticlesCanvas() {
         isHeroSectionActive = !detail.scrolled;
       }
     };
+    const onStation = (e: Event) => {
+      const detail = (e as CustomEvent<{ id?: string; scrolled?: boolean }>).detail;
+      if (detail?.id) {
+        isHeroSectionActive = detail.id === "home" && !detail.scrolled;
+      }
+    };
     window.addEventListener("tw:scroll-nav-tint", onNavTint);
+    window.addEventListener("tw:active-station", onStation);
 
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
@@ -114,6 +121,7 @@ export function GoldenParticlesCanvas() {
       resizeObserver.disconnect();
       io.disconnect();
       window.removeEventListener("tw:scroll-nav-tint", onNavTint);
+      window.removeEventListener("tw:active-station", onStation);
     };
   }, []);
 
@@ -206,9 +214,8 @@ export function FloatingCandles({
           { left: "74%", top: "18%", delay: "-2.5s", hideMobile: true },
         ]
       : [
-          { left: "6%", top: "18%", delay: "-1.2s", hideMobile: false },
-          { left: "92%", top: "22%", delay: "-2.7s", hideMobile: false },
-          { left: "88%", top: "72%", delay: "-0.6s", hideMobile: true },
+          { left: "2%", top: "6%", delay: "-1.2s", hideMobile: true },
+          { left: "95.5%", top: "8%", delay: "-2.7s", hideMobile: true },
         ];
 
   return (
@@ -220,7 +227,11 @@ export function FloatingCandles({
         <div
           key={idx}
           className={`animate-candle-float absolute ${
-            c.hideMobile ? "hidden md:block" : "block"
+            c.hideMobile
+              ? variant === "about"
+                ? "hidden lg:block"
+                : "hidden md:block"
+              : "block"
           }`}
           style={{
             left: c.left,
