@@ -939,6 +939,11 @@ export function VirtualWizardingViewport({
   const boardRefs = useRef<Array<HTMLElement | null>>([]);
   const spellMoteRefs = useRef<Array<SVGCircleElement | null>>([]);
   const dimBackdropRef = useRef<HTMLDivElement | null>(null);
+  const chamberDoorStageRef = useRef<HTMLDivElement | null>(null);
+  const chamberDoorFrameRef = useRef<HTMLDivElement | null>(null);
+  const chamberDoorLRef = useRef<HTMLDivElement | null>(null);
+  const chamberDoorRRef = useRef<HTMLDivElement | null>(null);
+  const chamberDoorGlowRef = useRef<HTMLDivElement | null>(null);
 
   const stationIdxFromProgress = useCallback((u: number): number => {
     if (u < 0.45) return 0;
@@ -1546,8 +1551,9 @@ export function VirtualWizardingViewport({
         }
 
         if (cameraWorldRef.current && !mq.matches) {
-          const camBobY = isStationaryForCast ? 0 : -absSin * 3.5;
-          cameraWorldRef.current.style.transform = `translate3d(0, ${camBobY.toFixed(2)}px, 0)`;
+          const camBobY = isStationaryForCast ? 0 : -absSin * 4.2;
+          const camPushScale = 1 + maxFullscreenZoom * 0.14;
+          cameraWorldRef.current.style.transform = `translate3d(0, ${camBobY.toFixed(2)}px, 0) scale(${camPushScale.toFixed(4)})`;
         }
 
         for (let m = 0; m < spellMoteRefs.current.length; m++) {
@@ -1591,11 +1597,11 @@ export function VirtualWizardingViewport({
             if (isMobile && i >= 4) {
               bayEl.style.opacity = "0";
             } else {
-              const bayScale = 0.26 * Math.exp(depth * 2.02);
+              const bayScale = 0.22 * Math.exp(depth * 2.18);
               const bayOpacity =
-                Math.min(smoothstep(0.01, 0.2, depth), 1 - smoothstep(0.8, 1.0, depth)) *
-                (1 - maxFullscreenZoom * 0.75) *
-                0.96;
+                Math.min(smoothstep(0.01, 0.18, depth), 1 - smoothstep(0.82, 1.0, depth)) *
+                (1 - maxFullscreenZoom * 0.72) *
+                0.98;
               bayEl.style.transform = `translate3d(0, 0, 0) scale(${bayScale.toFixed(3)})`;
               bayEl.style.opacity = bayOpacity.toFixed(3);
             }
@@ -1649,6 +1655,8 @@ export function VirtualWizardingViewport({
           break;
         }
       }
+
+      let activeChamberZoom = 0;
 
       for (let b = 0; b < BOARD_STATIONS.length; b++) {
         const boardEl = boardRefs.current[b];
@@ -1722,6 +1730,7 @@ export function VirtualWizardingViewport({
         let rotateY = wallRotY;
 
         if (zoomB > 0.005) {
+          activeChamberZoom = zoomB;
           txVw = wallShiftX * (1 - zoomB);
           tyPx = wallShiftY * (1 - zoomB);
           scale = wallScale + (1 - wallScale) * zoomB;
@@ -1764,6 +1773,44 @@ export function VirtualWizardingViewport({
       if (presKey !== prevPresRef.current) {
         prevPresRef.current = presKey;
         setPresentations(nextPres);
+      }
+
+      // 4. SCROLL-DRIVEN CHAMBER DOORWAY APPROACH & PASS-THROUGH TRANSITION (Boards 1..5)
+      const doorStageEl = chamberDoorStageRef.current;
+      if (doorStageEl) {
+        if (activeChamberZoom <= 0.01 || activeChamberZoom >= 0.96) {
+          doorStageEl.style.opacity = "0";
+          doorStageEl.style.visibility = "hidden";
+        } else {
+          const doorStageIn = smoothstep(0.01, 0.16, activeChamberZoom);
+          const doorStageOut = 1 - smoothstep(0.76, 0.95, activeChamberZoom);
+          doorStageEl.style.opacity = (doorStageIn * doorStageOut).toFixed(4);
+          doorStageEl.style.visibility = "visible";
+
+          const frameEl = chamberDoorFrameRef.current;
+          if (frameEl) {
+            const approachScale = smoothstep(0.02, 0.45, activeChamberZoom) * 0.62;
+            const passThroughScale =
+              smoothstep(0.45, 0.94, activeChamberZoom) * (isMobile ? 1.35 : 1.75);
+            const frameScale = 0.42 + approachScale + passThroughScale;
+            frameEl.style.transform = `translate3d(0, 0, 0) scale(${frameScale.toFixed(4)})`;
+          }
+
+          const openAmt = smoothstep(0.22, 0.72, activeChamberZoom);
+          if (chamberDoorLRef.current) {
+            chamberDoorLRef.current.style.transform = `translate3d(${(-openAmt * 54).toFixed(2)}%, 0, 0)`;
+          }
+          if (chamberDoorRRef.current) {
+            chamberDoorRRef.current.style.transform = `translate3d(${(openAmt * 54).toFixed(2)}%, 0, 0)`;
+          }
+
+          if (chamberDoorGlowRef.current) {
+            const glowAmt =
+              smoothstep(0.18, 0.55, activeChamberZoom) *
+              (1 - smoothstep(0.75, 0.94, activeChamberZoom));
+            chamberDoorGlowRef.current.style.opacity = glowAmt.toFixed(4);
+          }
+        }
       }
 
       // Sync NavBar highlight & tint ONLY on change (never dispatch events 60x/sec!)
@@ -2090,45 +2137,69 @@ export function VirtualWizardingViewport({
                     strokeWidth="4.5"
                     strokeOpacity="0.58"
                   />
-                  {/* Left Wall Tall Arched Mahogany Door + Stone Frame + Brass Knob */}
+                  {/* Left Wall Tall Arched Mahogany Door + Stone Frame + Warm Transom + Brass Knob */}
                   <path
-                    d="M150 185C150 142 205 128 242 154V722L150 784V185Z"
-                    fill="#23140E"
+                    d="M142 178C142 130 212 116 248 148V730L142 794V178Z"
+                    fill="#141C2B"
                     stroke="#C5A46D"
-                    strokeOpacity="0.44"
-                    strokeWidth="1.8"
+                    strokeOpacity="0.48"
+                    strokeWidth="2"
                   />
                   <path
-                    d="M164 205L228 186V684L164 726V205Z"
-                    fill="#180D09"
+                    d="M154 190C154 148 206 136 238 160V718L154 776V190Z"
+                    fill="#26150E"
+                    stroke="#D6AD60"
+                    strokeOpacity="0.42"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d="M164 210L226 190V682L164 724V210Z"
+                    fill="#190D08"
                     stroke="#C5A46D"
-                    strokeOpacity="0.18"
+                    strokeOpacity="0.22"
                     strokeWidth="1"
                   />
-                  <circle cx="228" cy="462" r="4.8" fill="#D6AD60" fillOpacity="0.86" />
+                  {/* Warm golden light slit under & above left door */}
+                  <path d="M164 188L226 170V180L164 198Z" fill="#FFE6A3" fillOpacity="0.34" />
+                  <circle cx="226" cy="462" r="5" fill="#F2CC65" fillOpacity="0.92" />
                   {/* High Leaded Clerestory Window on Left Wall */}
                   <path
                     d="M272 95C272 68 308 62 330 78V218L272 238V95Z"
                     fill="#243C60"
-                    fillOpacity="0.5"
+                    fillOpacity="0.54"
                     stroke="#416292"
                     strokeOpacity="0.55"
                     strokeWidth="1.4"
                   />
-                  <circle cx="285" cy="284" r="6.5" fill="#F5D376" fillOpacity="0.86" />
-                  <circle cx="285" cy="284" r="32" fill="#F2CC65" fillOpacity="0.15" />
+                  <circle cx="285" cy="284" r="6.5" fill="#F5D376" fillOpacity="0.88" />
+                  <circle cx="285" cy="284" r="34" fill="#F2CC65" fillOpacity="0.18" />
 
-                  {/* Right Wall Stone Pilaster Column & Wainscot Rib + Lantern */}
+                  {/* Right Wall Stone Pilaster Column & Arched Chamber Door + Lantern */}
                   <path
                     d="M842 135L870 128V760L842 746V135Z"
                     fill="#0D1524"
-                    fillOpacity="0.72"
+                    fillOpacity="0.78"
                     stroke="#C5A46D"
-                    strokeOpacity="0.22"
+                    strokeOpacity="0.26"
                     strokeWidth="1.2"
                   />
-                  <circle cx="845" cy="195" r="7" fill="#F5D376" fillOpacity="0.88" />
-                  <circle cx="845" cy="195" r="42" fill="#F2CC65" fillOpacity="0.15" />
+                  <path
+                    d="M936 168C936 126 1044 108 1106 142V804L936 732V168Z"
+                    fill="#111A2A"
+                    stroke="#C5A46D"
+                    strokeOpacity="0.38"
+                    strokeWidth="1.8"
+                  />
+                  <path
+                    d="M952 184C952 146 1036 130 1090 158V782L952 718V184Z"
+                    fill="#24130C"
+                    stroke="#D6AD60"
+                    strokeOpacity="0.34"
+                    strokeWidth="1.2"
+                  />
+                  <circle cx="968" cy="462" r="4.8" fill="#F2CC65" fillOpacity="0.88" />
+                  <circle cx="845" cy="195" r="7" fill="#F5D376" fillOpacity="0.9" />
+                  <circle cx="845" cy="195" r="44" fill="#F2CC65" fillOpacity="0.18" />
                 </svg>
               </div>
             ))}
@@ -2179,6 +2250,50 @@ export function VirtualWizardingViewport({
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-30 bg-[#040914] opacity-0"
         />
+
+        {/* CHAMBER DOORWAY APPROACH & PASS-THROUGH PORTAL (Scroll-scrubbed & reversible) */}
+        <div
+          ref={chamberDoorStageRef}
+          data-testid="chamber-door-portal"
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden"
+          style={{ opacity: 0, visibility: "hidden" }}
+        >
+          <div
+            ref={chamberDoorFrameRef}
+            className="relative flex h-[78vh] w-[86vw] max-w-[540px] items-center justify-center will-change-transform"
+            style={{ transformOrigin: "50% 50%", transform: "translate3d(0, 0, 0) scale(0.42)" }}
+          >
+            {/* Warm golden interior room glow revealed as double doors part */}
+            <div
+              ref={chamberDoorGlowRef}
+              className="pointer-events-none absolute inset-4 rounded-t-[160px] bg-[radial-gradient(ellipse_at_50%_46%,rgba(255,231,166,0.45)_0%,rgba(214,173,96,0.18)_48%,transparent_78%)] opacity-0"
+            />
+
+            {/* Carved Stone Archway Frame */}
+            <div className="relative h-full w-full overflow-hidden rounded-t-[170px] border-[6px] border-[#C5A46D]/60 bg-transparent shadow-[0_0_80px_rgba(4,9,20,0.9),inset_0_0_32px_rgba(214,173,96,0.22)]">
+              <div className="pointer-events-none absolute inset-0 rounded-t-[164px] border-2 border-[#1A2B45]/90" />
+
+              {/* Left Oak & Antique Gold Chamber Door Leaf */}
+              <div
+                ref={chamberDoorLRef}
+                className="absolute inset-y-0 left-0 w-1/2 border-r border-[#D6AD60]/55 bg-gradient-to-r from-[#1A0E0A] via-[#2B1710] to-[#1D100B] will-change-transform"
+              >
+                <div className="absolute inset-4 rounded-tl-[130px] border border-[#D6AD60]/30" />
+                <div className="absolute right-3 top-1/2 h-6 w-2 -translate-y-1/2 rounded-full bg-[#D6AD60] shadow-[0_0_10px_rgba(242,204,101,0.7)]" />
+              </div>
+
+              {/* Right Oak & Antique Gold Chamber Door Leaf */}
+              <div
+                ref={chamberDoorRRef}
+                className="absolute inset-y-0 right-0 w-1/2 border-l border-[#D6AD60]/55 bg-gradient-to-l from-[#1A0E0A] via-[#2B1710] to-[#1D100B] will-change-transform"
+              >
+                <div className="absolute inset-4 rounded-tr-[130px] border border-[#D6AD60]/30" />
+                <div className="absolute left-3 top-1/2 h-6 w-2 -translate-y-1/2 rounded-full bg-[#D6AD60] shadow-[0_0_10px_rgba(242,204,101,0.7)]" />
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* SINGLE ACTIVE PHYSICAL SIDE-WALL NOTICE BOARD THAT ZOOMS CLEANLY TO FULL SCREEN */}
         {BOARD_STATIONS.map((station, bIdx) => (
