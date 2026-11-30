@@ -65,15 +65,106 @@ export function getLjccaPortalAnchor(
   };
 }
 
-/** Shared blue moonlit sky atmosphere, moon orb, and distant horizon ridges. */
+/** Shared blue moonlit sky atmosphere, stars, drifting clouds, moon orb, and distant horizon ridges. */
 export function WizardingSkyBackdrop() {
   return (
     <>
-      {/* Subtle atmospheric moonlight source (baked radial halo avoids expensive CSS box-shadow blur) */}
-      <div className="absolute right-[6%] top-[10%] h-24 w-24 rounded-full bg-[radial-gradient(circle_at_35%_35%,#EEF4FC_0%,#C6D6EA_46%,#4A668A_92%,transparent_100%)] opacity-50 sm:right-[8%] sm:top-[8%] sm:h-36 sm:w-36 lg:right-[10%] lg:top-[9%]" />
+      {/* Deep midnight sky vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(19,46,82,0.42)_0%,rgba(6,15,28,0.88)_65%,rgba(3,8,18,1)_100%)]" />
+
+      {/* Subtle night starfield */}
+      <svg
+        viewBox="0 0 1440 540"
+        preserveAspectRatio="xMidYMin slice"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[68%] w-full opacity-75"
+      >
+        {[
+          [90, 62, 1.1, 0.6],
+          [165, 118, 0.9, 0.45],
+          [240, 44, 1.3, 0.75],
+          [310, 148, 0.8, 0.4],
+          [420, 72, 1.2, 0.65],
+          [515, 36, 0.9, 0.5],
+          [590, 128, 1.0, 0.45],
+          [685, 58, 1.4, 0.8],
+          [780, 96, 0.9, 0.5],
+          [870, 42, 1.2, 0.7],
+          [960, 118, 0.8, 0.4],
+          [1045, 64, 1.3, 0.65],
+          [1130, 140, 1.0, 0.5],
+          [1220, 48, 1.1, 0.6],
+          [1340, 92, 1.2, 0.55],
+          [180, 210, 0.8, 0.35],
+          [380, 195, 1.0, 0.4],
+          [640, 175, 0.9, 0.35],
+          [920, 188, 1.1, 0.45],
+        ].map(([cx, cy, r, op], i) => (
+          <circle
+            key={i}
+            cx={cx}
+            cy={cy}
+            r={r}
+            fill="#E8F1FC"
+            fillOpacity={op}
+          />
+        ))}
+      </svg>
+
+      {/* Large realistic textured full moon on upper-right behind LJCCA */}
+      <div className="pointer-events-none absolute right-[4%] top-[6%] h-28 w-28 sm:right-[7%] sm:top-[7%] sm:h-40 sm:w-40 lg:right-[8.5%] lg:top-[7.5%] lg:h-48 lg:w-48">
+        <div className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(196,218,245,0.28)_0%,rgba(116,154,200,0.12)_48%,transparent_72%)]" />
+        <svg viewBox="0 0 160 160" className="relative h-full w-full opacity-90">
+          <defs>
+            <radialGradient id="tw-moon-surface" cx="38%" cy="34%" r="68%">
+              <stop offset="0%" stopColor="#F5F8FD" />
+              <stop offset="52%" stopColor="#D7E3F2" />
+              <stop offset="86%" stopColor="#9DB3CE" />
+              <stop offset="100%" stopColor="#7289A8" />
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="80" r="68" fill="url(#tw-moon-surface)" />
+          {/* Subtle lunar maria / crater shading */}
+          <ellipse cx="62" cy="58" rx="18" ry="13" fill="#8BA1BE" fillOpacity="0.24" />
+          <ellipse cx="102" cy="74" rx="15" ry="19" fill="#7D94B3" fillOpacity="0.2" />
+          <circle cx="74" cy="104" r="11" fill="#8299B8" fillOpacity="0.2" />
+          <circle cx="52" cy="90" r="6.5" fill="#788FAD" fillOpacity="0.18" />
+          <circle cx="96" cy="48" r="5.5" fill="#8CA3C0" fillOpacity="0.18" />
+        </svg>
+      </div>
+
+      {/* Drifting dark storm clouds across the upper midnight sky */}
+      <svg
+        viewBox="0 0 1440 360"
+        preserveAspectRatio="xMidYMin slice"
+        className="animate-cloud-drift pointer-events-none absolute inset-x-0 top-0 h-56 w-[106%] -left-[3%] opacity-80 sm:h-72 lg:h-80"
+      >
+        <defs>
+          <linearGradient id="tw-cloud-dark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#081426" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="#0D213B" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="tw-cloud-rim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#1B365A" stopOpacity="0.1" />
+            <stop offset="50%" stopColor="#2B4E7C" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#142946" stopOpacity="0.12" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 110C110 82 185 118 285 96C385 74 445 106 555 88C675 68 760 112 875 94C995 76 1085 112 1210 92C1315 76 1385 96 1440 88V0H0V110Z"
+          fill="url(#tw-cloud-dark)"
+        />
+        <path
+          d="M120 154C168 128 242 130 296 148C344 124 415 130 462 152C412 168 205 172 120 154Z"
+          fill="url(#tw-cloud-rim)"
+        />
+        <path
+          d="M840 138C910 108 995 114 1062 134C1125 104 1228 110 1302 142C1220 162 935 162 840 138Z"
+          fill="url(#tw-cloud-rim)"
+        />
+      </svg>
 
       {/* Atmospheric blue sky depth haze */}
-      <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#071222] via-[#0C1F38]/75 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#050E1B] via-[#0A1C33]/80 to-transparent" />
 
       {/* Distant mountain ridge across the full horizon */}
       <svg
@@ -266,9 +357,20 @@ export function LjccaSilhouetteLayer({
             <stop offset="55%" stopColor="#112744" />
             <stop offset="100%" stopColor="#071324" />
           </linearGradient>
-          <linearGradient id={`${idPrefix}-sil-recess`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#040C18" stopOpacity="0.64" />
-            <stop offset="100%" stopColor="#030811" stopOpacity="0.82" />
+          <linearGradient id={`${idPrefix}-sil-recess`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFE7A6" stopOpacity="0.88" />
+            <stop offset="48%" stopColor="#E6A43A" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="#6D3F12" stopOpacity="0.82" />
+          </linearGradient>
+          <linearGradient id={`${idPrefix}-sil-recess-dim`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#F5CF7B" stopOpacity="0.58" />
+            <stop offset="55%" stopColor="#B87624" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#2A190A" stopOpacity="0.78" />
+          </linearGradient>
+          <linearGradient id={`${idPrefix}-banner-burgundy`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#7C1124" />
+            <stop offset="70%" stopColor="#560B18" />
+            <stop offset="100%" stopColor="#3B0710" />
           </linearGradient>
           <linearGradient id={`${idPrefix}-edge-rim`} x1="228" y1="84" x2="510" y2="38" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#85ABD4" stopOpacity="0.36" />
@@ -340,7 +442,7 @@ export function LjccaSilhouetteLayer({
           fill={`url(#${idPrefix}-sil-main)`}
         />
 
-        {/* 5 Columns x 4 Floors Minimal Negative-Space Architectural Cutouts */}
+        {/* 5 Columns x 4 Floors Warm Glowing Architectural Windows */}
         {gridRows.map((row, rIdx) =>
           gridCols.map((col, cIdx) => {
             const tl = mainFrontQuad(col.u0, row.v0);
@@ -348,39 +450,101 @@ export function LjccaSilhouetteLayer({
             const br = mainFrontQuad(col.u1, row.v1);
             const bl = mainFrontQuad(col.u0, row.v1);
 
-            const revTop = lerp(tl[0], tr[0], 0.86);
-            const revBot = lerp(bl[0], br[0], 0.86);
+            // Ground-floor center bay sits behind the entrance portico
+            const isPorticoBay = rIdx === 3 && (cIdx === 1 || cIdx === 2 || cIdx === 3);
+            const isDimWindow = (rIdx + cIdx) % 3 === 0;
+            const mullionXTop = lerp(tl[0], tr[0], 0.5);
+            const mullionXBot = lerp(bl[0], br[0], 0.5);
+            const mullionYLeft = lerp(tl[1], bl[1], 0.48);
+            const mullionYRight = lerp(tr[1], br[1], 0.48);
 
             return (
               <g key={`sil-bay-${rIdx}-${cIdx}`}>
                 <path
                   d={quadPath(tl, tr, br, bl)}
-                  fill={`url(#${idPrefix}-sil-recess)`}
+                  fill={
+                    isPorticoBay
+                      ? "#061121"
+                      : isDimWindow
+                        ? `url(#${idPrefix}-sil-recess-dim)`
+                        : `url(#${idPrefix}-sil-recess)`
+                  }
+                  fillOpacity={isPorticoBay ? 0.88 : 1}
                 />
-                <line
-                  x1={tr[0]}
-                  y1={tr[1]}
-                  x2={br[0]}
-                  y2={br[1]}
-                  stroke="#789EC8"
-                  strokeOpacity="0.24"
-                  strokeWidth="0.8"
-                />
-                {rIdx <= 2 && (
-                  <line
-                    x1={revTop}
-                    y1={tl[1] + 2}
-                    x2={revBot}
-                    y2={br[1] - 2}
-                    stroke="#4D7199"
-                    strokeOpacity="0.16"
-                    strokeWidth="0.7"
-                  />
+                {!isPorticoBay && (
+                  <>
+                    <line
+                      x1={mullionXTop}
+                      y1={tl[1]}
+                      x2={mullionXBot}
+                      y2={br[1]}
+                      stroke="#141922"
+                      strokeOpacity="0.72"
+                      strokeWidth="1.05"
+                    />
+                    <line
+                      x1={tl[0]}
+                      y1={mullionYLeft}
+                      x2={tr[0]}
+                      y2={mullionYRight}
+                      stroke="#141922"
+                      strokeOpacity="0.65"
+                      strokeWidth="0.95"
+                    />
+                  </>
                 )}
+                <path
+                  d={quadPath(tl, tr, br, bl)}
+                  fill="none"
+                  stroke="#D6AD60"
+                  strokeOpacity={isPorticoBay ? 0.16 : 0.34}
+                  strokeWidth="0.75"
+                />
               </g>
             );
           })
         )}
+
+        {/* Hanging Burgundy & Gold Crest Banner on Center Facade */}
+        <g>
+          <path
+            d={quadPath(
+              mainFrontQuad(0.455, 0.25),
+              mainFrontQuad(0.545, 0.25),
+              mainFrontQuad(0.545, 0.52),
+              mainFrontQuad(0.455, 0.52)
+            )}
+            fill={`url(#${idPrefix}-banner-burgundy)`}
+            stroke="#D6AD60"
+            strokeWidth="1.05"
+          />
+          <path
+            d={`M${mainFrontQuad(0.455, 0.52)[0]} ${mainFrontQuad(0.455, 0.52)[1]} L${mainFrontQuad(0.5, 0.575)[0]} ${mainFrontQuad(0.5, 0.575)[1]} L${mainFrontQuad(0.545, 0.52)[0]} ${mainFrontQuad(0.545, 0.52)[1]} Z`}
+            fill="#4A0915"
+            stroke="#D6AD60"
+            strokeWidth="1.05"
+          />
+          <circle
+            cx={mainFrontQuad(0.5, 0.4)[0]}
+            cy={mainFrontQuad(0.5, 0.4)[1]}
+            r="6.2"
+            fill="#1D120D"
+            stroke="#D6AD60"
+            strokeWidth="0.9"
+          />
+          <text
+            x={mainFrontQuad(0.5, 0.4)[0]}
+            y={mainFrontQuad(0.5, 0.4)[1]}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#F2CC65"
+            fontSize="5.6"
+            fontWeight="700"
+            fontFamily="serif"
+          >
+            TW
+          </text>
+        </g>
 
         {/* Curved Barrel-Vault Entrance Awning Silhouette */}
         <path
@@ -399,24 +563,52 @@ export function LjccaSilhouetteLayer({
           fillOpacity="0.88"
         />
 
-        {/* Subtle Ground-Floor Entrance Columns & Interactive Double Doors Under Awning */}
+        {/* Subtle Ground-Floor Entrance Columns, Warm Lanterns & Interactive Double Doors Under Awning */}
         {interactivePortal && (
           <g>
             {/* Dark stone threshold steps descending to foreground plaza */}
             <path
-              d="M312 430L428 439.5L434 452L306 442Z"
-              fill="#071222"
-              stroke="#5A7EA6"
+              d="M308 426L432 436L442 454L298 444Z"
+              fill="#0E1B2E"
+              stroke="#C5A46D"
+              strokeOpacity="0.32"
+              strokeWidth="0.7"
+            />
+            <path
+              d="M294 440L444 451L452 460H288L294 440Z"
+              fill="#081220"
+              stroke="#9C7B47"
               strokeOpacity="0.22"
               strokeWidth="0.65"
             />
-            <path
-              d="M302 442L438 452.5L442 460H298L302 442Z"
-              fill="#040B16"
-              stroke="#4B6F96"
-              strokeOpacity="0.16"
-              strokeWidth="0.6"
-            />
+
+            {/* Classic Portico Columns flanking the entrance */}
+            {[0.25, 0.32, 0.68, 0.75].map((uCol, idx) => (
+              <path
+                key={`portico-col-${idx}`}
+                d={quadPath(
+                  portalQuad(uCol - 0.012, 0.0),
+                  portalQuad(uCol + 0.012, 0.0),
+                  portalQuad(uCol + 0.012, 1.0),
+                  portalQuad(uCol - 0.012, 1.0)
+                )}
+                fill="#1D2C42"
+                stroke="#8EAAD0"
+                strokeOpacity="0.28"
+                strokeWidth="0.55"
+              />
+            ))}
+
+            {/* Warm glowing porch lanterns flanking the doors */}
+            {[0.335, 0.665].map((uLantern, idx) => {
+              const [lx, ly] = portalQuad(uLantern, 0.42);
+              return (
+                <g key={`porch-lantern-${idx}`}>
+                  <circle cx={lx} cy={ly} r="8" fill="#F2CC65" fillOpacity="0.22" />
+                  <circle cx={lx} cy={ly} r="2.6" fill="#FFE8A3" />
+                </g>
+              );
+            })}
 
             {/* Entrance Jambs & Top Bronze Lintels */}
             <path
@@ -426,10 +618,10 @@ export function LjccaSilhouetteLayer({
                 portalQuad(0.65, 0.98),
                 portalQuad(0.35, 0.98)
               )}
-              fill="#02060E"
-              stroke="#6B8FB8"
-              strokeOpacity="0.26"
-              strokeWidth="0.85"
+              fill="#1E130B"
+              stroke="#D6AD60"
+              strokeOpacity="0.48"
+              strokeWidth="0.95"
             />
 
             {/* Warm Interior Golden Lobby Spill Revealed as Doors Part */}
@@ -471,10 +663,11 @@ export function LjccaSilhouetteLayer({
                 portalQuad(0.50, 0.96),
                 portalQuad(0.365, 0.96)
               )}
-              fill="#081527"
-              stroke="#9C7B47"
-              strokeOpacity="0.45"
-              strokeWidth="0.7"
+              fill="#5C3B1A"
+              fillOpacity="0.88"
+              stroke="#E6C37A"
+              strokeOpacity="0.72"
+              strokeWidth="0.75"
               style={{
                 transform: "translate3d(calc(var(--tw-door-open, 0) * -28px), 0, 0)",
               }}
@@ -488,10 +681,11 @@ export function LjccaSilhouetteLayer({
                 portalQuad(0.635, 0.96),
                 portalQuad(0.50, 0.96)
               )}
-              fill="#081527"
-              stroke="#9C7B47"
-              strokeOpacity="0.45"
-              strokeWidth="0.7"
+              fill="#5C3B1A"
+              fillOpacity="0.88"
+              stroke="#E6C37A"
+              strokeOpacity="0.72"
+              strokeWidth="0.75"
               style={{
                 transform: "translate3d(calc(var(--tw-door-open, 0) * 28px), 0, 0)",
               }}
@@ -591,20 +785,20 @@ export function LjccaSilhouetteLayer({
           strokeWidth="0.95"
         />
 
-        {/* Subtle Integrated "LJCCA" Institutional Signboard on Upper Parapet */}
+        {/* Integrated "LJCCA" Institutional Signboard on Upper Parapet */}
         <g>
           <path
             d={quadPath(
-              mainFrontQuad(0.23, 0.018),
-              mainFrontQuad(0.77, 0.018),
-              mainFrontQuad(0.77, 0.095),
-              mainFrontQuad(0.23, 0.095)
+              mainFrontQuad(0.22, 0.015),
+              mainFrontQuad(0.78, 0.015),
+              mainFrontQuad(0.78, 0.095),
+              mainFrontQuad(0.22, 0.095)
             )}
-            fill="#071324"
-            fillOpacity="0.78"
-            stroke="#C5A46D"
-            strokeOpacity="0.54"
-            strokeWidth="0.95"
+            fill="#06101F"
+            fillOpacity="0.92"
+            stroke="#D6AD60"
+            strokeOpacity="0.78"
+            strokeWidth="1.15"
             strokeLinejoin="round"
           />
           <g
@@ -615,12 +809,12 @@ export function LjccaSilhouetteLayer({
               y="0"
               textAnchor="middle"
               dominantBaseline="central"
-              fill="#E8E1D3"
-              fillOpacity="0.92"
-              fontFamily="Inter, system-ui, sans-serif"
+              fill="#F4EBD5"
+              fillOpacity="0.96"
+              fontFamily="Cinzel, Georgia, serif"
               fontWeight="700"
-              fontSize="15.5"
-              letterSpacing="5.5"
+              fontSize="16"
+              letterSpacing="6"
             >
               LJCCA
             </text>
@@ -671,12 +865,12 @@ export function FordAngliaSilhouetteSvg({
           <stop offset="100%" stopColor="#88AED8" stopOpacity="0.36" />
         </linearGradient>
         <linearGradient id={`${idPrefix}-beam-near`} x1="212" y1="86" x2="254" y2="96" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#D6E8FA" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#D6E8FA" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FFE5A0" stopOpacity="0.48" />
+          <stop offset="100%" stopColor="#FFE5A0" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${idPrefix}-beam-far`} x1="156" y1="98" x2="198" y2="108" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#D6E8FA" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#D6E8FA" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FFE5A0" stopOpacity="0.38" />
+          <stop offset="100%" stopColor="#FFE5A0" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -749,8 +943,8 @@ export function FordAngliaSilhouetteSvg({
           rx="4.6"
           ry="5.2"
           transform="rotate(-8 154.2 98.5)"
-          fill="#D9E9FA"
-          fillOpacity="0.7"
+          fill="#FFE8A6"
+          fillOpacity="0.92"
         />
         <circle cx="210" cy="87" r="5.6" fill="#06101E" />
         <ellipse
@@ -759,8 +953,8 @@ export function FordAngliaSilhouetteSvg({
           rx="3.9"
           ry="4.6"
           transform="rotate(-8 210.2 87)"
-          fill="#DCEBFA"
-          fillOpacity="0.74"
+          fill="#FFF0BD"
+          fillOpacity="0.95"
         />
 
         {/* Subtle Curved Front Bumper */}
@@ -847,18 +1041,98 @@ export function HeroWizardingCampusScene() {
       <WizardingSkyBackdrop />
       <HogwartsCastleLayer idPrefix="tw-hero" />
 
-      {/* Flying Ford Anglia Silhouette hovering near LJCCA */}
-      <div className="animate-anglia-float absolute bottom-[136px] left-[5%] w-[116px] min-[400px]:bottom-[152px] min-[400px]:w-[128px] sm:bottom-[180px] sm:left-[10%] sm:w-[146px] lg:bottom-auto lg:left-[8.5%] lg:top-[31%] lg:w-[166px] xl:left-[10.5%] xl:top-[30.5%] xl:w-[184px]">
+      {/* Flying Ford Anglia Silhouette hovering near LJCCA with faint golden magical trail */}
+      <div className="animate-anglia-float absolute bottom-[148px] left-[5%] w-[116px] min-[400px]:bottom-[162px] min-[400px]:w-[128px] sm:bottom-[195px] sm:left-[9%] sm:w-[148px] lg:bottom-auto lg:left-[8%] lg:top-[22%] lg:w-[168px] xl:left-[9.5%] xl:top-[21.5%] xl:w-[186px]">
         <div className="relative">
-          <div className="pointer-events-none absolute inset-[4%] rounded-full bg-[radial-gradient(ellipse_at_54%_50%,rgba(48,88,136,0.22)_0%,rgba(22,48,82,0.09)_55%,transparent_78%)]" />
-          <span className="animate-exhaust-1 absolute left-[11%] top-[71%] h-1.5 w-2.5 rounded-full bg-[radial-gradient(circle,rgba(155,188,224,0.32)_0%,transparent_75%)]" />
-          <span className="animate-exhaust-2 absolute left-[8%] top-[74%] h-2 w-3 rounded-full bg-[radial-gradient(circle,rgba(155,188,224,0.25)_0%,transparent_75%)]" />
-          <span className="animate-exhaust-3 absolute left-[13%] top-[73%] h-1.5 w-2 rounded-full bg-[radial-gradient(circle,rgba(196,218,242,0.22)_0%,transparent_75%)]" />
+          {/* Curved golden sparkle trail behind the flying car */}
+          <svg
+            viewBox="0 0 220 120"
+            fill="none"
+            className="pointer-events-none absolute -left-[62%] top-[36%] h-auto w-[90%] opacity-85"
+          >
+            <defs>
+              <linearGradient id="tw-car-trail" x1="180" y1="30" x2="10" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFE49E" stopOpacity="0.68" />
+                <stop offset="45%" stopColor="#D6AD60" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="#D6AD60" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M196 28C152 62 96 86 16 102"
+              stroke="url(#tw-car-trail)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M188 35C142 66 86 92 24 108"
+              stroke="url(#tw-car-trail)"
+              strokeWidth="1.1"
+              strokeDasharray="2 5"
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className="pointer-events-none absolute inset-[4%] rounded-full bg-[radial-gradient(ellipse_at_54%_50%,rgba(62,108,162,0.24)_0%,rgba(22,48,82,0.1)_55%,transparent_78%)]" />
+          <span className="animate-exhaust-1 absolute left-[11%] top-[71%] h-1.5 w-2.5 rounded-full bg-[radial-gradient(circle,rgba(242,204,101,0.45)_0%,transparent_75%)]" />
+          <span className="animate-exhaust-2 absolute left-[8%] top-[74%] h-2 w-3 rounded-full bg-[radial-gradient(circle,rgba(242,204,101,0.34)_0%,transparent_75%)]" />
+          <span className="animate-exhaust-3 absolute left-[13%] top-[73%] h-1.5 w-2 rounded-full bg-[radial-gradient(circle,rgba(255,232,163,0.28)_0%,transparent_75%)]" />
           <FordAngliaSilhouetteSvg idPrefix="tw-hero" />
         </div>
       </div>
 
       <LjccaSilhouetteLayer idPrefix="tw-hero" interactivePortal />
+
+      {/* Foreground Stone Plaza Balustrade, Vintage Lanterns & Left Pillar Depth */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24">
+        <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#040914] via-[#071120]/85 to-transparent" />
+        <svg
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="xMidYMax slice"
+          className="absolute inset-x-0 bottom-0 h-full w-full"
+        >
+          {/* Low stone parapet wall across bottom foreground */}
+          <path
+            d="M0 96H1440V120H0V96Z"
+            fill="#0B1626"
+            fillOpacity="0.92"
+          />
+          <line
+            x1="0"
+            y1="96"
+            x2="1440"
+            y2="96"
+            stroke="#C5A46D"
+            strokeOpacity="0.28"
+            strokeWidth="1.2"
+          />
+          {/* Warm vintage courtyard lanterns along the promenade */}
+          {[305, 585, 845].map((lx, idx) => (
+            <g key={`plaza-lantern-${idx}`}>
+              <rect x={lx - 2} y="66" width="4" height="30" fill="#0D192B" />
+              <circle cx={lx} cy="62" r="14" fill="#F2CC65" fillOpacity="0.16" />
+              <circle cx={lx} cy="62" r="3.4" fill="#FFE6A3" />
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      {/* Left Foreground Stone Pillar & Hanging Burgundy Banner (Desktop/Tablet) */}
+      <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[68%] w-24 sm:block lg:w-32">
+        <svg viewBox="0 0 140 520" preserveAspectRatio="xMinYMax slice" className="h-full w-full">
+          <rect x="0" y="120" width="38" height="400" fill="#0B1626" />
+          <line x1="38" y1="120" x2="38" y2="520" stroke="#7A96BA" strokeOpacity="0.24" strokeWidth="1.2" />
+          {/* Left foreground hanging burgundy & gold banner */}
+          <path d="M0 30H44V210L22 232L0 210V30Z" fill="#5A0B1A" stroke="#D6AD60" strokeWidth="1.5" />
+          <circle cx="22" cy="118" r="13" fill="#1D120D" stroke="#D6AD60" strokeWidth="1" />
+          <text x="22" y="118" textAnchor="middle" dominantBaseline="central" fill="#F2CC65" fontSize="11" fontWeight="700" fontFamily="serif">
+            TW
+          </text>
+          {/* Dark foreground corner foliage */}
+          <path
+            d="M0 520V410C22 426 42 448 64 470C86 492 108 504 134 520H0Z"
+            fill="#050D18"
+          />
+        </svg>
+      </div>
     </div>
   );
 }

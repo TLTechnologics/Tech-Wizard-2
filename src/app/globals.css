@@ -124,8 +124,10 @@ body {
 .font-harry-hero {
   font-family: var(--font-harry);
   font-synthesis-weight: none;
-  letter-spacing: 0.03em;
-  text-shadow: 0 2px 14px rgba(214, 173, 96, 0.22);
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 2px 18px rgba(242, 204, 101, 0.34),
+    0 6px 32px rgba(4, 10, 22, 0.85);
 }
 
 .font-wizarding {
@@ -222,6 +224,16 @@ body {
   }
 }
 
+@keyframes cloudDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5%, 4px, 0);
+  }
+}
+
 @keyframes exhaustWisp {
   0% {
     transform: translate3d(0, 0, 0) scale(0.7);
@@ -266,6 +278,11 @@ body {
   will-change: transform;
 }
 
+.animate-cloud-drift {
+  animation: cloudDriftSlow 36s ease-in-out infinite;
+  will-change: transform;
+}
+
 .animate-exhaust-1 {
   animation: exhaustWisp 3.4s ease-out infinite;
   will-change: transform, opacity;
@@ -285,6 +302,7 @@ body {
 
 /* Pause ambient hero keyframes while zoomed/hidden off-screen */
 [data-hero-idle="false"] .animate-anglia-float,
+[data-hero-idle="false"] .animate-cloud-drift,
 [data-hero-idle="false"] .animate-exhaust-1,
 [data-hero-idle="false"] .animate-exhaust-2,
 [data-hero-idle="false"] .animate-exhaust-3,
@@ -315,6 +333,7 @@ body {
   .animate-broom-rtl,
   .animate-hat-float,
   .animate-anglia-float,
+  .animate-cloud-drift,
   .animate-exhaust-1,
   .animate-exhaust-2,
   .animate-exhaust-3 {

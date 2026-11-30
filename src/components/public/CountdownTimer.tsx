@@ -61,17 +61,18 @@ export function CountdownTimer() {
   return (
     <div
       aria-label="Countdown to 18 January 2027"
-      className="inline-grid grid-cols-4 gap-1.5 min-[390px]:gap-2.5 sm:gap-3"
+      className="inline-grid grid-cols-4 gap-2 min-[390px]:gap-3 sm:gap-4"
     >
       {units.map((u) => (
         <div
           key={u.label}
-          className="flex min-w-[60px] flex-col items-center rounded-lg border border-[#D6AD60]/40 bg-[#09182C]/85 px-2 py-2 min-[375px]:min-w-[68px] min-[375px]:px-2.5 min-[390px]:min-w-[74px] min-[390px]:px-3 min-[390px]:py-2.5 sm:min-w-[78px]"
+          className="relative flex min-w-[64px] flex-col items-center rounded-lg border border-[#D6AD60]/55 bg-[#061121]/82 px-2.5 py-2.5 shadow-[0_10px_28px_rgba(3,8,18,0.65),inset_0_0_16px_rgba(214,173,96,0.08)] backdrop-blur-[2px] min-[375px]:min-w-[72px] min-[390px]:min-w-[80px] min-[390px]:px-3.5 min-[390px]:py-3 sm:min-w-[92px]"
         >
-          <span className="font-wizarding text-lg font-bold tabular-nums text-[#F2CC65] min-[375px]:text-xl min-[390px]:text-2xl">
+          <span className="pointer-events-none absolute inset-[3px] rounded-[5px] border border-[#D6AD60]/20" />
+          <span className="font-wizarding text-xl font-bold tabular-nums text-[#F4EBD5] drop-shadow-[0_2px_8px_rgba(242,204,101,0.28)] min-[375px]:text-2xl sm:text-[1.7rem]">
             {time ? String(u.value).padStart(2, "0") : "--"}
           </span>
-          <span className="mt-0.5 text-[9.5px] font-medium uppercase tracking-widest text-[#E8EDF4]/80 sm:text-[10px]">
+          <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#D6AD60]/90 sm:text-[10.5px]">
             {u.label}
           </span>
         </div>
