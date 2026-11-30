@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import assert from "node:assert/strict";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { Pool } from "pg";
+import { createPgPool, extractSchema } from "../src/lib/db-pool";
 import { hashPassword } from "../src/lib/crypto";
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:3000";
@@ -15,9 +15,9 @@ function extractCookie(res: Response): string {
 }
 
 async function main() {
-  const connectionString = process.env.DATABASE_URL!;
-  const pool = new Pool({ connectionString });
-  const adapter = new PrismaPg(pool);
+  const pool = createPgPool(process.env.DATABASE_URL);
+  const schema = extractSchema(process.env.DATABASE_URL);
+  const adapter = new PrismaPg(pool, schema ? { schema } : undefined);
   const prisma = new PrismaClient({ adapter });
 
   const suffix = crypto.randomBytes(3).toString("hex");

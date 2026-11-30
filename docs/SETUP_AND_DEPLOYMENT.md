@@ -12,19 +12,18 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 ---
 
-## 2. Database Setup (PostgreSQL + Prisma)
-1. Ensure PostgreSQL 15+ (tested on PostgreSQL 18) is running and create a database:
-   ```sql
-   CREATE DATABASE tech_wizard_2027;
-   ```
-2. Set `DATABASE_URL` in `.env`:
+## 2. Database Setup (Supabase PostgreSQL + Prisma)
+1. Create a project on [Supabase](https://supabase.com/) and open **Project Settings -> Database -> Connect**.
+2. Set `DATABASE_URL` (Transaction Pooler, port `6543`) and `DIRECT_URL` (Session Pooler or Direct Connection, port `5432`) in `.env`:
    ```env
-   DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/tech_wizard_2027?schema=public"
+   DATABASE_URL="postgresql://postgres.YOUR_PROJECT_REF:YOUR_DB_PASSWORD@aws-0-YOUR_REGION.pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=require"
+   DIRECT_URL="postgresql://postgres.YOUR_PROJECT_REF:YOUR_DB_PASSWORD@aws-0-YOUR_REGION.pooler.supabase.com:5432/postgres?sslmode=require"
    ```
-3. Generate the Prisma Client, run migrations, and execute the seed script (which also installs PostgreSQL triggers enforcing the 21 & 22 January visitor policy):
+   > For local PostgreSQL instead of Supabase, set `DATABASE_URL` (and optionally `DIRECT_URL`) to your local `postgresql://...` connection string.
+3. Generate the Prisma Client, apply migrations to Supabase, and execute the seed script (which also installs PostgreSQL triggers enforcing the 21 & 22 January visitor policy):
    ```bash
    npm run db:generate
-   npx prisma migrate dev --name init
+   npm run db:deploy
    npm run db:seed
    ```
 

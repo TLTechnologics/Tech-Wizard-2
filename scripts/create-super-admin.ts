@@ -3,7 +3,7 @@ import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { Pool } from "pg";
+import { createPgPool, extractSchema } from "../src/lib/db-pool";
 import { hashPassword } from "../src/lib/crypto";
 
 function getArg(flag: string): string | undefined {
@@ -56,11 +56,10 @@ async function main() {
     throw new Error("Password must be at least 10 characters long.");
   }
 
-  const connectionString =
-    process.env.DATABASE_URL ??
-    "postgresql://postgres:postgres@localhost:5432/tech_wizard_2027?schema=public";
-  const pool = new Pool({ connectionString });
-  const adapter = new PrismaPg(pool);
+  const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+  const pool = createPgPool(connectionString);
+  const schema = extractSchema(connectionString);
+  const adapter = new PrismaPg(pool, schema ? { schema } : undefined);
   const prisma = new PrismaClient({ adapter });
 
   try {

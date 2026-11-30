@@ -141,7 +141,11 @@ export const visitorRegistrationSchema = z.object({
 });
 
 export const adminLoginSchema = z.object({
-  email: z.string().trim().toLowerCase().email("Valid email required"),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[^\s@]+@[^\s@]+$/, "Valid email or username required"),
   password: z.string().min(8, "Password must be at least 8 characters"),
 });
 

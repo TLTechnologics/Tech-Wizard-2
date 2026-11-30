@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Shield } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { TechWizardLogo } from "@/components/public/TechWizardLogo";
 
 const NAV_LINKS = [
@@ -212,14 +212,6 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
             >
               Submit Project
             </Link>
-            <Link
-              href="/admin/login"
-              title="Organizer Admin Portal"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#E8EDF4]/60 transition-colors hover:text-[#D6AD60]"
-            >
-              <Shield className="h-3.5 w-3.5" />
-              Admin
-            </Link>
           </div>
 
           {/* Mobile Menu Button (>= 44x44px comfortable tap target) */}
@@ -296,15 +288,6 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
                   className="flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-[#E8EDF4]/85 hover:bg-white/10"
                 >
                   Track Status
-                </Link>
-                <Link
-                  href="/admin/login"
-                  tabIndex={mobileOpen ? 0 : -1}
-                  onClick={handleLinkClick}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#E8EDF4]/75 hover:text-[#D6AD60]"
-                >
-                  <Shield className="h-3.5 w-3.5" />
-                  Admin
                 </Link>
               </div>
             </div>

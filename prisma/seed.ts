@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { PrismaClient, AdminRole } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { Pool } from "pg";
+import { createPgPool, extractSchema } from "../src/lib/db-pool";
 import {
   OFFICIAL_SCHEDULE_SEED,
   ROLE_PERMISSIONS,
@@ -9,11 +9,10 @@ import {
 import { DEFAULT_SETTINGS } from "../src/lib/settings";
 
 async function main() {
-  const connectionString =
-    process.env.DATABASE_URL ??
-    "postgresql://postgres:postgres@localhost:5432/tech_wizard_2027?schema=public";
-  const pool = new Pool({ connectionString });
-  const adapter = new PrismaPg(pool);
+  const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+  const pool = createPgPool(connectionString);
+  const schema = extractSchema(connectionString);
+  const adapter = new PrismaPg(pool, schema ? { schema } : undefined);
   const prisma = new PrismaClient({ adapter });
 
   try {
@@ -186,6 +185,9 @@ async function main() {
 
     // 4. Database-level enforcement trigger preventing external visitor registration/ticket creation
     // for any date where event_schedules/event_access_rules does not explicitly allow external visitors.
+    if (schema && schema !== "public") {
+      await prisma.$executeRawUnsafe(`SET search_path TO "${schema}", public`);
+    }
     await prisma.$executeRawUnsafe(`
       CREATE OR REPLACE FUNCTION enforce_external_visitor_date()
       RETURNS TRIGGER AS $$

@@ -76,15 +76,15 @@ export default function AdminLoginPage() {
 
           <div>
             <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-400">
-              Staff Email
+              Staff Email / Username
             </label>
             <input
-              type="email"
+              type="text"
               required
-              autoComplete="email"
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@techwizard-ljcca.example"
+              placeholder="admin@techwizard"
               className="min-h-[44px] w-full rounded-lg border border-slate-700 bg-[#0B1220] px-3.5 py-2.5 text-base text-white focus:border-[#D6AD60] focus:outline-none sm:text-sm"
             />
           </div>

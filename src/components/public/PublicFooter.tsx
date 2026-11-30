@@ -199,14 +199,6 @@ export function PublicFooter({
                 </a>
               )}
             </div>
-            <div className="mt-5 border-t border-white/10 pt-4 sm:mt-6">
-              <Link
-                href="/admin/login"
-                className="inline-flex min-h-[36px] items-center text-xs text-[#E8EDF4]/60 transition-colors hover:text-[#D6AD60]"
-              >
-                Organizer &amp; Staff Dashboard →
-              </Link>
-            </div>
           </div>
         </div>
 
