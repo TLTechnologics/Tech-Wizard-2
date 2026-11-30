@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
@@ -1023,11 +1027,31 @@ export function FordAngliaSilhouetteSvg({
 }
 
 export function HeroWizardingCampusScene() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoError, setVideoError] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Autoplay may be blocked by browser policy until interaction; keep poster/fallback visible
+      });
+    }
+
+    return () => {
+      video.pause();
+    };
+  }, []);
+
   return (
     <div
       data-hero-scene="true"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-visible select-none will-change-transform"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#040B16] select-none will-change-transform"
       style={
         {
           "--tw-door-open": "0",
@@ -1038,101 +1062,30 @@ export function HeroWizardingCampusScene() {
       {/* Seamless dark courtyard plaza apron extending below bottom edge during deep ground-floor camera zoom */}
       <div className="pointer-events-none absolute -bottom-[260px] inset-x-[-25%] h-[265px] bg-gradient-to-b from-[#040A15] to-[#02060E]" />
 
-      <WizardingSkyBackdrop />
-      <HogwartsCastleLayer idPrefix="tw-hero" />
-
-      {/* Flying Ford Anglia Silhouette hovering near LJCCA with faint golden magical trail */}
-      <div className="animate-anglia-float absolute bottom-[148px] left-[5%] w-[116px] min-[400px]:bottom-[162px] min-[400px]:w-[128px] sm:bottom-[195px] sm:left-[9%] sm:w-[148px] lg:bottom-auto lg:left-[8%] lg:top-[22%] lg:w-[168px] xl:left-[9.5%] xl:top-[21.5%] xl:w-[186px]">
-        <div className="relative">
-          {/* Curved golden sparkle trail behind the flying car */}
-          <svg
-            viewBox="0 0 220 120"
-            fill="none"
-            className="pointer-events-none absolute -left-[62%] top-[36%] h-auto w-[90%] opacity-85"
-          >
-            <defs>
-              <linearGradient id="tw-car-trail" x1="180" y1="30" x2="10" y2="105" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFE49E" stopOpacity="0.68" />
-                <stop offset="45%" stopColor="#D6AD60" stopOpacity="0.32" />
-                <stop offset="100%" stopColor="#D6AD60" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M196 28C152 62 96 86 16 102"
-              stroke="url(#tw-car-trail)"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-            <path
-              d="M188 35C142 66 86 92 24 108"
-              stroke="url(#tw-car-trail)"
-              strokeWidth="1.1"
-              strokeDasharray="2 5"
-              strokeLinecap="round"
-            />
-          </svg>
-          <div className="pointer-events-none absolute inset-[4%] rounded-full bg-[radial-gradient(ellipse_at_54%_50%,rgba(62,108,162,0.24)_0%,rgba(22,48,82,0.1)_55%,transparent_78%)]" />
-          <span className="animate-exhaust-1 absolute left-[11%] top-[71%] h-1.5 w-2.5 rounded-full bg-[radial-gradient(circle,rgba(242,204,101,0.45)_0%,transparent_75%)]" />
-          <span className="animate-exhaust-2 absolute left-[8%] top-[74%] h-2 w-3 rounded-full bg-[radial-gradient(circle,rgba(242,204,101,0.34)_0%,transparent_75%)]" />
-          <span className="animate-exhaust-3 absolute left-[13%] top-[73%] h-1.5 w-2 rounded-full bg-[radial-gradient(circle,rgba(255,232,163,0.28)_0%,transparent_75%)]" />
-          <FordAngliaSilhouetteSvg idPrefix="tw-hero" />
+      {!videoError ? (
+        <video
+          ref={videoRef}
+          src="/media/ljcca-flying-car.mp4"
+          poster="/media/loader-poster.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          onError={() => setVideoError(true)}
+          className="pointer-events-none h-full w-full object-cover object-[66%_center] sm:object-[60%_center] lg:object-center"
+        />
+      ) : (
+        <div className="absolute inset-0">
+          <WizardingSkyBackdrop />
+          <HogwartsCastleLayer idPrefix="tw-hero" />
+          <LjccaSilhouetteLayer idPrefix="tw-hero" interactivePortal />
         </div>
-      </div>
+      )}
 
-      <LjccaSilhouetteLayer idPrefix="tw-hero" interactivePortal />
-
-      {/* Foreground Stone Plaza Balustrade, Vintage Lanterns & Left Pillar Depth */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24">
-        <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#040914] via-[#071120]/85 to-transparent" />
-        <svg
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="xMidYMax slice"
-          className="absolute inset-x-0 bottom-0 h-full w-full"
-        >
-          {/* Low stone parapet wall across bottom foreground */}
-          <path
-            d="M0 96H1440V120H0V96Z"
-            fill="#0B1626"
-            fillOpacity="0.92"
-          />
-          <line
-            x1="0"
-            y1="96"
-            x2="1440"
-            y2="96"
-            stroke="#C5A46D"
-            strokeOpacity="0.28"
-            strokeWidth="1.2"
-          />
-          {/* Warm vintage courtyard lanterns along the promenade */}
-          {[305, 585, 845].map((lx, idx) => (
-            <g key={`plaza-lantern-${idx}`}>
-              <rect x={lx - 2} y="66" width="4" height="30" fill="#0D192B" />
-              <circle cx={lx} cy="62" r="14" fill="#F2CC65" fillOpacity="0.16" />
-              <circle cx={lx} cy="62" r="3.4" fill="#FFE6A3" />
-            </g>
-          ))}
-        </svg>
-      </div>
-
-      {/* Left Foreground Stone Pillar & Hanging Burgundy Banner (Desktop/Tablet) */}
-      <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[68%] w-24 sm:block lg:w-32">
-        <svg viewBox="0 0 140 520" preserveAspectRatio="xMinYMax slice" className="h-full w-full">
-          <rect x="0" y="120" width="38" height="400" fill="#0B1626" />
-          <line x1="38" y1="120" x2="38" y2="520" stroke="#7A96BA" strokeOpacity="0.24" strokeWidth="1.2" />
-          {/* Left foreground hanging burgundy & gold banner */}
-          <path d="M0 30H44V210L22 232L0 210V30Z" fill="#5A0B1A" stroke="#D6AD60" strokeWidth="1.5" />
-          <circle cx="22" cy="118" r="13" fill="#1D120D" stroke="#D6AD60" strokeWidth="1" />
-          <text x="22" y="118" textAnchor="middle" dominantBaseline="central" fill="#F2CC65" fontSize="11" fontWeight="700" fontFamily="serif">
-            TW
-          </text>
-          {/* Dark foreground corner foliage */}
-          <path
-            d="M0 520V410C22 426 42 448 64 470C86 492 108 504 134 520H0Z"
-            fill="#050D18"
-          />
-        </svg>
-      </div>
+      {/* Subtle readability scrim preserving the dark cinematic atmosphere without obscuring the video */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(4,10,20,0.44)_0%,rgba(4,10,20,0.2)_55%,rgba(4,10,20,0.46)_100%)]" />
     </div>
   );
 }
