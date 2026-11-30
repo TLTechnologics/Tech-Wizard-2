@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -82,6 +83,8 @@ export async function PATCH(request: Request) {
       })
     )
   );
+
+  revalidateTag("public-settings", "max");
 
   const settings = await prisma.systemSetting.findMany({
     orderBy: { key: "asc" },

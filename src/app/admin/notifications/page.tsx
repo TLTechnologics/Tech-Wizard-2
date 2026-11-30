@@ -1,15 +1,11 @@
-import { prisma } from "@/lib/prisma";
-import { requireAdminPage } from "@/lib/auth";
+import { getAdminPageContext } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminNotificationsClient } from "@/components/admin/AdminNotificationsClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminNotificationsPage() {
-  const admin = await requireAdminPage("notifications.view");
-  const unreadCount = await prisma.adminNotification.count({
-    where: { isRead: false },
-  });
+  const { admin, unreadCount } = await getAdminPageContext("notifications.view");
 
   return (
     <AdminShell

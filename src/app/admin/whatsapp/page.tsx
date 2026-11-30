@@ -1,15 +1,11 @@
-import { prisma } from "@/lib/prisma";
-import { requireAdminPage } from "@/lib/auth";
+import { getAdminPageContext } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminWhatsAppClient } from "@/components/admin/AdminWhatsAppClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminWhatsAppPage() {
-  const admin = await requireAdminPage("whatsapp.view");
-  const unreadCount = await prisma.adminNotification.count({
-    where: { isRead: false },
-  });
+  const { admin, unreadCount } = await getAdminPageContext("whatsapp.view");
 
   return (
     <AdminShell

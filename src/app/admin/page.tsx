@@ -1,15 +1,11 @@
-import { prisma } from "@/lib/prisma";
-import { requireAdminPage } from "@/lib/auth";
+import { getAdminPageContext } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminOverviewClient } from "@/components/admin/AdminOverviewClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminOverviewPage() {
-  const admin = await requireAdminPage("dashboard.view");
-  const unreadCount = await prisma.adminNotification.count({
-    where: { isRead: false },
-  });
+  const { admin, unreadCount } = await getAdminPageContext("dashboard.view");
 
   return (
     <AdminShell

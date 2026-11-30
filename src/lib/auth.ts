@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
@@ -77,59 +79,72 @@ export async function clearSessionCookie() {
   });
 }
 
-export async function getCurrentAdmin(): Promise<AuthenticatedAdmin | null> {
-  const cookieStore = await cookies();
-  const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  if (!rawToken) return null;
+const getRolePermissionOverrides = unstable_cache(
+  async (role: AdminRole) => {
+    return prisma.staffPermission.findMany({
+      where: { role, adminUserId: null },
+      select: { permissionKey: true, isGranted: true },
+    });
+  },
+  ["role-permission-overrides"],
+  { revalidate: 60, tags: ["role-permissions"] }
+);
 
-  const tokenHash = hashSessionToken(rawToken);
-  const session = await prisma.adminSession.findUnique({
-    where: { tokenHash },
-    include: {
-      adminUser: {
-        include: {
-          permissions: true,
+export const getCurrentAdmin = cache(
+  async (): Promise<AuthenticatedAdmin | null> => {
+    const cookieStore = await cookies();
+    const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+    if (!rawToken) return null;
+
+    const tokenHash = hashSessionToken(rawToken);
+    const session = await prisma.adminSession.findUnique({
+      where: { tokenHash },
+      include: {
+        adminUser: {
+          include: {
+            permissions: true,
+          },
         },
       },
-    },
-  });
+    });
 
-  if (
-    !session ||
-    session.revokedAt !== null ||
-    session.expiresAt <= new Date() ||
-    !session.adminUser.isActive
-  ) {
-    return null;
+    if (
+      !session ||
+      session.revokedAt !== null ||
+      session.expiresAt <= new Date() ||
+      !session.adminUser.isActive
+    ) {
+      return null;
+    }
+
+    const roleDefaults = getDefaultPermissionsForRole(session.adminUser.role);
+    const permSet = new Set<string>(roleDefaults);
+
+    // Apply cached role-level overrides from StaffPermission if configured
+    const roleOverrides = await getRolePermissionOverrides(
+      session.adminUser.role
+    );
+    for (const override of roleOverrides) {
+      if (override.isGranted) permSet.add(override.permissionKey);
+      else permSet.delete(override.permissionKey);
+    }
+
+    // Apply per-user overrides
+    for (const userPerm of session.adminUser.permissions) {
+      if (userPerm.isGranted) permSet.add(userPerm.permissionKey);
+      else permSet.delete(userPerm.permissionKey);
+    }
+
+    return {
+      id: session.adminUser.id,
+      name: session.adminUser.name,
+      email: session.adminUser.email,
+      role: session.adminUser.role,
+      permissions: permSet,
+      sessionId: session.id,
+    };
   }
-
-  const roleDefaults = getDefaultPermissionsForRole(session.adminUser.role);
-  const permSet = new Set<string>(roleDefaults);
-
-  // Apply role-level overrides from StaffPermission if configured
-  const roleOverrides = await prisma.staffPermission.findMany({
-    where: { role: session.adminUser.role, adminUserId: null },
-  });
-  for (const override of roleOverrides) {
-    if (override.isGranted) permSet.add(override.permissionKey);
-    else permSet.delete(override.permissionKey);
-  }
-
-  // Apply per-user overrides
-  for (const userPerm of session.adminUser.permissions) {
-    if (userPerm.isGranted) permSet.add(userPerm.permissionKey);
-    else permSet.delete(userPerm.permissionKey);
-  }
-
-  return {
-    id: session.adminUser.id,
-    name: session.adminUser.name,
-    email: session.adminUser.email,
-    role: session.adminUser.role,
-    permissions: permSet,
-    sessionId: session.id,
-  };
-}
+);
 
 export async function requireAdminApi(
   requiredPermission?: PermissionKey
@@ -174,6 +189,22 @@ export async function requireAdminPage(
     redirect("/admin?forbidden=1");
   }
   return admin;
+}
+
+export async function getAdminPageContext(
+  requiredPermission?: PermissionKey
+): Promise<{ admin: AuthenticatedAdmin; unreadCount: number }> {
+  const [admin, unreadCount] = await Promise.all([
+    getCurrentAdmin(),
+    prisma.adminNotification.count({ where: { isRead: false } }),
+  ]);
+  if (!admin) {
+    redirect("/admin/login");
+  }
+  if (requiredPermission && !admin.permissions.has(requiredPermission)) {
+    redirect("/admin?forbidden=1");
+  }
+  return { admin, unreadCount };
 }
 
 export async function revokeCurrentSession() {

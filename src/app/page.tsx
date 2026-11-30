@@ -16,9 +16,9 @@ async function loadHomepageData(): Promise<{
   schedule: PublicScheduleItem[];
   settings: Awaited<ReturnType<typeof getPublicSiteSettings>>;
 }> {
-  const settings = await getPublicSiteSettings();
   try {
-    const [events, ticketCounts] = await Promise.all([
+    const [settings, events, ticketCounts] = await Promise.all([
+      getPublicSiteSettings(),
       prisma.eventSchedule.findMany({ orderBy: { sortOrder: "asc" } }),
       prisma.ticket.groupBy({
         by: ["visitDate"],
@@ -60,6 +60,7 @@ async function loadHomepageData(): Promise<{
 
     return { schedule, settings };
   } catch {
+    const settings = await getPublicSiteSettings();
     return {
       schedule: OFFICIAL_SCHEDULE_SEED.map((s) => ({
         id: s.slug,
