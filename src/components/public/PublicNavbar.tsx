@@ -149,12 +149,11 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
   return (
     <>
       <header
-        style={{ paddingTop: "env(safe-area-inset-top)" }}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled || mobileOpen
-            ? "border-b border-[#D6AD60]/25 bg-[#091526]/98 shadow-lg"
-            : "bg-gradient-to-b from-[#081322]/90 via-[#081322]/60 to-transparent"
-        }`}
+        style={{
+          paddingTop: "env(safe-area-inset-top)",
+          backgroundColor: "transparent",
+        }}
+        className="fixed inset-x-0 top-0 z-50 bg-transparent"
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-[max(0.75rem,env(safe-area-inset-left))] sm:px-6 lg:px-8">
           {/* Official Tech Wizard Shield Logo + Compact Wordmark */}
@@ -169,7 +168,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
               eager
               className="transition-transform duration-300 group-hover:scale-[1.03]"
             />
-            <span className="flex flex-col leading-none">
+            <span className="flex flex-col leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               <span className="font-display truncate text-sm font-bold tracking-[0.06em] text-[#F4EBD5] sm:text-base">
                 TECH WIZARD
               </span>
@@ -192,10 +191,10 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
                   href={link.href}
                   scroll={!link.href.includes("#")}
                   aria-current={active ? "page" : undefined}
-                  className={`font-wizarding whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors xl:px-3 xl:text-sm ${
+                  className={`font-wizarding whitespace-nowrap px-2.5 py-1.5 text-xs font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.92)] transition-colors duration-300 xl:px-3 xl:text-sm ${
                     active
-                      ? "bg-[#D6AD60]/15 text-[#F2CC65]"
-                      : "text-[#E8EDF4]/85 hover:bg-white/5 hover:text-[#F4EBD5]"
+                      ? "text-[#F2CC65] underline decoration-[#D6AD60]/85 decoration-[1.5px] underline-offset-8"
+                      : "text-[#F4EBD5]/92 hover:text-[#F2CC65]"
                   }`}
                 >
                   {link.label}

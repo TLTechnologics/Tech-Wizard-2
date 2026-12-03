@@ -465,3 +465,96 @@ body {
     display: none !important;
   }
 }
+
+@keyframes twPortalPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes twPortalSwirl {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes twChandelierFlicker {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.74;
+  }
+}
+
+@keyframes twMoteRise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(8px, -70px, 0);
+    opacity: 0;
+  }
+}
+
+.tw-portal-pulse {
+  animation: twPortalPulse 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.tw-portal-swirl {
+  animation: twPortalSwirl 14s linear infinite;
+  will-change: transform;
+}
+
+.tw-chandelier-flicker {
+  animation: twChandelierFlicker 3.6s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.tw-mote-rise {
+  animation: twMoteRise 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+[data-portal-hall-active="false"] .tw-portal-pulse,
+[data-portal-hall-active="false"] .tw-portal-swirl,
+[data-portal-hall-active="false"] .tw-chandelier-flicker,
+[data-portal-hall-active="false"] .tw-mote-rise {
+  animation-play-state: paused !important;
+}
+
+@keyframes twHeroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tw-hero-reveal {
+  animation: twHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

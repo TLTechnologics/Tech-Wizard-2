@@ -1059,33 +1059,42 @@ export function HeroWizardingCampusScene() {
         } as React.CSSProperties
       }
     >
-      {/* Seamless dark courtyard plaza apron extending below bottom edge during deep ground-floor camera zoom */}
-      <div className="pointer-events-none absolute -bottom-[260px] inset-x-[-25%] h-[265px] bg-gradient-to-b from-[#040A15] to-[#02060E]" />
+      {/* Dedicated Portrait Mobile Hero Artwork (< 768px) */}
+      <img
+        src="/assets/images/hero-mobile.jpg"
+        alt=""
+        data-testid="mobile-hero-background-image"
+        draggable={false}
+        className="pointer-events-none block h-full w-full select-none object-cover object-center md:hidden"
+      />
 
-      {!videoError ? (
-        <video
-          ref={videoRef}
-          src="/media/ljcca-flying-car.mp4"
-          poster="/media/loader-poster.webp"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          onError={() => setVideoError(true)}
-          className="pointer-events-none h-full w-full object-cover object-[66%_center] sm:object-[60%_center] lg:object-center"
-        />
-      ) : (
-        <div className="absolute inset-0">
-          <WizardingSkyBackdrop />
-          <HogwartsCastleLayer idPrefix="tw-hero" />
-          <LjccaSilhouetteLayer idPrefix="tw-hero" interactivePortal />
-        </div>
-      )}
+      {/* Desktop & Tablet MP4 Hero Background (>= 768px, unchanged) */}
+      <div className="hidden h-full w-full md:block">
+        {!videoError ? (
+          <video
+            ref={videoRef}
+            src="/media/ljcca-flying-car.mp4"
+            poster="/media/loader-poster.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            onError={() => setVideoError(true)}
+            className="pointer-events-none h-full w-full object-cover object-[66%_center] sm:object-[60%_center] lg:object-center"
+          />
+        ) : (
+          <div className="absolute inset-0">
+            <WizardingSkyBackdrop />
+            <HogwartsCastleLayer idPrefix="tw-hero" />
+            <LjccaSilhouetteLayer idPrefix="tw-hero" interactivePortal />
+          </div>
+        )}
+      </div>
 
-      {/* Subtle readability scrim preserving the dark cinematic atmosphere without obscuring the video */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(4,10,20,0.44)_0%,rgba(4,10,20,0.2)_55%,rgba(4,10,20,0.46)_100%)]" />
+      {/* Subtle readability scrim preserving the dark cinematic atmosphere without obscuring the artwork/video */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_46%,rgba(4,10,20,0.52)_0%,rgba(4,10,20,0.24)_56%,rgba(4,10,20,0.58)_100%)] md:bg-[radial-gradient(ellipse_at_50%_48%,rgba(4,10,20,0.44)_0%,rgba(4,10,20,0.2)_55%,rgba(4,10,20,0.46)_100%)]" />
     </div>
   );
 }
