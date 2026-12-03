@@ -227,84 +227,76 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
         </div>
       </header>
 
-      {/* Animated Mobile Drawer (fixed right below h-16 + safe-area navbar so header nav stays unambiguous) */}
-      <div
-        id="mobile-navigation-drawer"
-        aria-hidden={!mobileOpen}
-        style={{ top: "calc(4rem + env(safe-area-inset-top))" }}
-        className={`fixed inset-x-0 z-50 overflow-hidden border-t border-[#D6AD60]/20 bg-[#091526]/98 shadow-2xl transition-all duration-200 ease-out lg:hidden ${
-          mobileOpen
-            ? "visible max-h-[calc(100svh-4rem-env(safe-area-inset-top))] translate-y-0 opacity-100 pointer-events-auto"
-            : "invisible max-h-0 -translate-y-2 opacity-0 pointer-events-none"
-        }`}
-      >
-        <nav
-          aria-label="Mobile navigation"
-          className="thin-scrollbar max-h-[calc(100svh-4rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain px-4 py-4"
-        >
-          <div className="flex flex-col space-y-1.5">
-            {NAV_LINKS.map((link) => {
-              const active = isLinkActive(link);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  scroll={!link.href.includes("#")}
-                  tabIndex={mobileOpen ? 0 : -1}
-                  aria-current={active ? "page" : undefined}
-                  onClick={handleLinkClick}
-                  className={`font-wizarding flex min-h-[44px] items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "border-l-2 border-[#D6AD60] bg-[#D6AD60]/15 text-[#F2CC65]"
-                      : "text-[#E8EDF4]/90 hover:bg-white/5 hover:text-[#F4EBD5]"
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="h-2 w-2 rounded-full bg-[#F2CC65]"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-
-            <div className="mt-3 grid gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-2">
-              <Link
-                href="/register-project"
-                tabIndex={mobileOpen ? 0 : -1}
-                onClick={handleLinkClick}
-                className="font-wizarding flex min-h-[44px] items-center justify-center rounded-lg bg-[#D6AD60] px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-[#191919] transition-colors hover:bg-[#F2CC65]"
+      {/* Mobile Navigation Drawer (rendered cleanly above all artwork layers) */}
+      {mobileOpen && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-[58] bg-black/70 backdrop-blur-[2px] lg:hidden"
+          />
+          <div
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
+            style={{ top: "calc(4rem + env(safe-area-inset-top))" }}
+            className="fixed inset-x-0 z-[60] max-h-[calc(100svh-4rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain border-y border-[#D6AD60]/40 bg-[#081322]/98 px-4 py-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)] lg:hidden"
+          >
+            <div className="mb-3 flex items-center justify-between border-b border-[#D6AD60]/20 pb-2.5">
+              <span className="font-serif-accent text-xs font-semibold uppercase tracking-[0.22em] text-[#D6AD60]">
+                Academy Navigation
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6AD60]/35 bg-[#102B4C]/70 text-[#F4EBD5] hover:border-[#F2CC65]"
               >
-                Register Your Project
-              </Link>
-              <div className="flex items-center justify-between gap-2">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1.5">
+              {NAV_LINKS.map((link) => {
+                const active = isLinkActive(link);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    scroll={!link.href.includes("#")}
+                    aria-current={active ? "page" : undefined}
+                    onClick={handleLinkClick}
+                    className={`font-wizarding flex min-h-[44px] items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.12em] transition-colors ${
+                      active
+                        ? "border-l-2 border-[#F2CC65] bg-[#D6AD60]/18 text-[#F2CC65]"
+                        : "text-[#F4EBD5]/95 hover:bg-white/8 hover:text-[#F2CC65]"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-[#F2CC65]"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+
+              <div className="mt-3 border-t border-[#D6AD60]/20 pt-3.5">
                 <Link
-                  href="/track"
-                  tabIndex={mobileOpen ? 0 : -1}
+                  href="/register-project"
                   onClick={handleLinkClick}
-                  className="flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-[#E8EDF4]/85 hover:bg-white/10"
+                  className="font-wizarding flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#F2CC65]/75 bg-gradient-to-b from-[#EED286] via-[#D6AD60] to-[#B78836] px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.14em] text-[#1A1308] shadow-lg transition-transform active:scale-[0.99]"
                 >
-                  Track Status
+                  Submit Project
                 </Link>
               </div>
-            </div>
+            </nav>
           </div>
-        </nav>
-      </div>
-
-      {/* Dim backdrop behind open mobile menu */}
-      <div
-        aria-hidden="true"
-        style={{ top: "calc(4rem + env(safe-area-inset-top))" }}
-        onClick={() => setMobileOpen(false)}
-        className={`fixed inset-0 z-40 bg-black/60 transition-opacity duration-200 lg:hidden ${
-          mobileOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      />
+        </>
+      )}
     </>
   );
 }

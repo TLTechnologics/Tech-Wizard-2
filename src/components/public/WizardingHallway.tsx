@@ -439,6 +439,31 @@ export function VirtualWizardingViewport({
       return false;
     };
 
+    let mobileDoorLockUntil = 0;
+    let touchSwipeAccum = 0;
+
+    const tryMobileTwoScrollDoor = (dir: 1 | -1): boolean => {
+      if (window.innerWidth >= 768) return false;
+      const cur = targetProgressRef.current;
+      // Only intercept in the About Us Door zone (1.75 .. 4.05)
+      if (cur < 1.75 || cur > 4.05) return false;
+      if (dir > 0 && cur >= 3.95) return false;
+      if (dir < 0 && cur <= 2.1) return false;
+
+      const now = performance.now();
+      if (now < mobileDoorLockUntil) return true;
+      mobileDoorLockUntil = now + 340;
+      lastInputTimeRef.current = now;
+
+      if (dir > 0) {
+        targetProgressRef.current = cur < 2.6 ? 3.3 : 4.0;
+      } else {
+        targetProgressRef.current = cur > 3.6 ? 3.3 : 2.05;
+      }
+      scheduleRenderRef.current();
+      return true;
+    };
+
     const onWheel = (e: WheelEvent) => {
       if (isBlockingInput() || mobileMenuOpenRef.current) return;
       const el = e.target instanceof Element ? e.target : null;
@@ -450,6 +475,9 @@ export function VirtualWizardingViewport({
       }
       if (shouldYieldToContact(el, e.deltaY)) return;
       e.preventDefault();
+      if (Math.abs(e.deltaY) > 4 && tryMobileTwoScrollDoor(e.deltaY > 0 ? 1 : -1)) {
+        return;
+      }
       if (mq.matches) {
         if (Math.abs(e.deltaY) > 12 && performance.now() - lastInputTimeRef.current > 260) {
           jumpToStation(activeNavIdxRef.current + (e.deltaY > 0 ? 1 : -1));
@@ -462,6 +490,7 @@ export function VirtualWizardingViewport({
     const onTouchStart = (e: TouchEvent) => {
       if (isBlockingInput() || mobileMenuOpenRef.current || e.touches.length === 0) return;
       touchLastYRef.current = e.touches[0].clientY;
+      touchSwipeAccum = 0;
     };
 
     const onTouchMove = (e: TouchEvent) => {
@@ -486,6 +515,14 @@ export function VirtualWizardingViewport({
       if (shouldYieldToContact(el, dy)) return;
       if (Math.abs(dy) < 1) return;
       e.preventDefault();
+      touchSwipeAccum += dy;
+      if (Math.abs(touchSwipeAccum) >= 18) {
+        const dir: 1 | -1 = touchSwipeAccum > 0 ? 1 : -1;
+        if (tryMobileTwoScrollDoor(dir)) {
+          touchSwipeAccum = 0;
+          return;
+        }
+      }
       if (!mq.matches) {
         applyProgressStep(clamp(dy, -100, 100) * 0.003);
       }
@@ -493,6 +530,7 @@ export function VirtualWizardingViewport({
 
     const onTouchEnd = () => {
       touchLastYRef.current = null;
+      touchSwipeAccum = 0;
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -605,7 +643,10 @@ export function VirtualWizardingViewport({
           aboutDoorEl.style.transform = `translate3d(0, 0, 0) scale(${enterScale.toFixed(4)})`;
 
           const openAmt = smoothstep(3.05, 3.68, u);
+          const doorGlow =
+            smoothstep(3.06, 3.38, u) * (1 - smoothstep(3.54, 3.82, u));
           aboutDoorEl.style.setProperty("--tw-door-deg", `${(openAmt * 80).toFixed(2)}deg`);
+          aboutDoorEl.style.setProperty("--tw-door-seam-glow", doorGlow.toFixed(4));
           if (aboutDoorLeftLeafRef.current) {
             aboutDoorLeftLeafRef.current.style.transform = `rotateY(${(openAmt * 80).toFixed(2)}deg)`;
           }

@@ -22,22 +22,20 @@ export function TechWizardLogo({
 }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden ${
-        framed
-          ? "rounded-xl border border-[#D6AD60]/35 bg-[#130808] p-[2px] shadow-[0_2px_10px_rgba(0,0,0,0.42)]"
-          : "rounded-lg bg-[#130808]"
+      className={`inline-flex shrink-0 items-center justify-center ${
+        framed ? "drop-shadow-[0_2px_10px_rgba(214,173,96,0.28)]" : ""
       } ${className}`}
     >
       <Image
         src="/assets/images/tech-wizard-logo.png"
         alt="TECH WIZARD 2027 Official Logo"
-        width={207}
-        height={212}
+        width={453}
+        height={512}
         quality={95}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
         sizes="(max-width: 640px) 64px, 96px"
-        className={`${SIZE_CLASSES[size]} rounded-[9px] object-contain select-none`}
+        className={`${SIZE_CLASSES[size]} object-contain select-none`}
       />
     </span>
   );

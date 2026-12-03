@@ -72,6 +72,13 @@ export function AboutCastleDoor({
           style={{ clipPath: MOBILE_OUTER_FRAME_CLIP }}
         />
 
+        {/* Warm Golden Interior Light Streaming Through Parting Door Seam */}
+        <div
+          aria-hidden="true"
+          style={{ opacity: "var(--tw-door-seam-glow, 0)" }}
+          className="pointer-events-none absolute inset-x-[22%] bottom-[16%] top-[20%] bg-[radial-gradient(ellipse_at_50%_50%,rgba(255,224,138,0.65)_0%,rgba(214,173,96,0.22)_45%,transparent_75%)]"
+        />
+
         {/* Mobile Layer 2: Left Door Leaf (swings inward on 21% jamb hinge) */}
         <div
           data-testid="mobile-about-door-left-leaf"
