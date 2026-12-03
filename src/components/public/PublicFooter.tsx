@@ -25,18 +25,20 @@ export function PublicFooter({
         className={
           compactBoard
             ? "mx-auto px-1 py-1"
-            : "mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
+            : sectionId === undefined
+              ? "mx-auto px-0 py-1 sm:px-2 sm:py-3"
+              : "mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
         }
       >
         <div
           className={
             compactBoard
               ? "grid gap-5 sm:grid-cols-2"
-              : "grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
+              : "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-10"
           }
         >
-          {/* Brand */}
-          <div className="min-w-0 lg:col-span-1">
+          {/* Section 1: TECH WIZARD 2027 */}
+          <div className="min-w-0 rounded-xl border border-[#D6AD60]/25 bg-[#161920]/85 p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 lg:col-span-1">
             <div className="flex items-center gap-3">
               <TechWizardLogo size={compactBoard ? "md" : "lg"} />
               <div className="min-w-0">
@@ -62,8 +64,8 @@ export function PublicFooter({
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="min-w-0">
+          {/* Section 2: Quick Links */}
+          <div className="min-w-0 rounded-xl border border-[#D6AD60]/25 bg-[#161920]/85 p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
             <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
               Quick Links
             </h4>
@@ -119,8 +121,8 @@ export function PublicFooter({
             </ul>
           </div>
 
-          {/* Contact Details (Admin Configurable) */}
-          <div className="min-w-0">
+          {/* Section 3: Contact & Venue */}
+          <div className="min-w-0 rounded-xl border border-[#D6AD60]/25 bg-[#161920]/85 p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
             <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
               Contact &amp; Venue
             </h4>
@@ -152,18 +154,18 @@ export function PublicFooter({
             </ul>
           </div>
 
-          {/* Social & Portals */}
-          <div className="min-w-0">
+          {/* Section 4: Connect & Portals */}
+          <div className="min-w-0 rounded-xl border border-[#D6AD60]/25 bg-[#161920]/85 p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
             <h4 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#D6AD60]">
               Connect &amp; Portals
             </h4>
-            <div className="mt-3.5 flex flex-wrap gap-2.5 sm:mt-4">
+            <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:mt-4 sm:flex sm:flex-wrap">
               {settings.instagramUrl && (
                 <a
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#D6AD60]/30 bg-[#191919] px-3.5 py-2 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65] sm:min-h-[40px] sm:py-1.5"
                 >
                   Instagram
                 </a>
@@ -173,7 +175,7 @@ export function PublicFooter({
                   href={settings.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#D6AD60]/30 bg-[#191919] px-3.5 py-2 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65] sm:min-h-[40px] sm:py-1.5"
                 >
                   LinkedIn
                 </a>
@@ -183,7 +185,7 @@ export function PublicFooter({
                   href={settings.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#D6AD60]/30 bg-[#191919] px-3.5 py-2 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65] sm:min-h-[40px] sm:py-1.5"
                 >
                   GitHub
                 </a>
@@ -193,7 +195,7 @@ export function PublicFooter({
                   href={settings.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#191919] px-3.5 py-1.5 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#D6AD60]/30 bg-[#191919] px-3.5 py-2 text-xs font-medium text-[#E8EDF4]/90 transition-colors hover:border-[#D6AD60] hover:text-[#F2CC65] sm:min-h-[40px] sm:py-1.5"
                 >
                   LJCCA
                 </a>

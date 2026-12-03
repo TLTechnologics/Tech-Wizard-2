@@ -9,7 +9,6 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { getLjccaPortalAnchor } from "@/components/public/HeroWizardingCampusScene";
 import { GrandSpellCanvas } from "@/components/public/GrandSpellCanvas";
 import { AboutCastleDoor } from "@/components/public/AboutCastleDoor";
@@ -430,6 +429,16 @@ export function VirtualWizardingViewport({
     };
     window.addEventListener("tw:mobile-menu-toggle", onMobileMenuToggle);
 
+    const shouldYieldToContact = (el: Element | null, deltaY: number): boolean => {
+      const scrollable = el?.closest("#contact") as HTMLElement | null;
+      if (!scrollable) return false;
+      const maxTop = scrollable.scrollHeight - scrollable.clientHeight;
+      if (maxTop <= 4) return false;
+      if (deltaY > 0 && scrollable.scrollTop < maxTop - 2) return true;
+      if (deltaY < 0 && scrollable.scrollTop > 2) return true;
+      return false;
+    };
+
     const onWheel = (e: WheelEvent) => {
       if (isBlockingInput() || mobileMenuOpenRef.current) return;
       const el = e.target instanceof Element ? e.target : null;
@@ -439,6 +448,7 @@ export function VirtualWizardingViewport({
       ) {
         return;
       }
+      if (shouldYieldToContact(el, e.deltaY)) return;
       e.preventDefault();
       if (mq.matches) {
         if (Math.abs(e.deltaY) > 12 && performance.now() - lastInputTimeRef.current > 260) {
@@ -473,6 +483,7 @@ export function VirtualWizardingViewport({
       const currentY = e.touches[0].clientY;
       const dy = touchLastYRef.current - currentY;
       touchLastYRef.current = currentY;
+      if (shouldYieldToContact(el, dy)) return;
       if (Math.abs(dy) < 1) return;
       e.preventDefault();
       if (!mq.matches) {
@@ -710,19 +721,6 @@ export function VirtualWizardingViewport({
     [activeNavIdx]
   );
 
-  useEffect(() => {
-    window.dispatchEvent(
-      new CustomEvent("tw:mobile-dock-toggle", {
-        detail: { active: activeNavIdx > 0 },
-      })
-    );
-    return () => {
-      window.dispatchEvent(
-        new CustomEvent("tw:mobile-dock-toggle", { detail: { active: false } })
-      );
-    };
-  }, [activeNavIdx]);
-
   return (
     <div
       ref={stageRef}
@@ -785,71 +783,13 @@ export function VirtualWizardingViewport({
         id="contact"
         ref={contactStageRef}
         aria-label="Contact and Venue Directory"
-        className="tw-svh-screen fixed inset-0 z-35 flex w-screen items-center justify-center overflow-y-auto bg-[#0D1014]/96 px-4 py-20"
+        className="tw-svh-screen thin-scrollbar fixed inset-0 z-[38] flex w-screen touch-pan-y items-start justify-center overflow-y-auto overscroll-contain bg-[#0D1014]/96 px-3 pb-24 pt-20 sm:px-6 md:items-center md:py-20"
         style={{ opacity: 0, visibility: "hidden", pointerEvents: "none" }}
       >
-        <div className="mx-auto w-full max-w-6xl rounded-2xl border border-[#D6AD60]/45 bg-[#121417]/95 p-6 shadow-2xl sm:p-10">
+        <div className="mx-auto w-full max-w-6xl rounded-2xl border border-[#D6AD60]/45 bg-[#121417]/95 p-4 shadow-2xl sm:p-8 lg:p-10">
           {footerNode}
         </div>
       </section>
-
-      {/* Mobile Bottom Journey Dock */}
-      {activeNavIdx > 0 && (
-        <nav
-          aria-label="Mobile hallway navigation"
-          style={{
-            bottom: "max(0.75rem, env(safe-area-inset-bottom))",
-            left: "max(0.75rem, env(safe-area-inset-left))",
-            right: "max(0.75rem, env(safe-area-inset-right))",
-          }}
-          className="no-print fixed z-[47] mx-auto flex max-w-md items-center justify-between gap-2 rounded-2xl border border-[#D6AD60]/55 bg-[#091526]/96 p-1.5 shadow-2xl lg:hidden"
-        >
-          <button
-            type="button"
-            onClick={() => jumpToStation(activeNavIdx - 1)}
-            aria-label="Previous section"
-            className="font-wizarding inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-white/15 bg-[#102B4C]/85 px-3 text-xs font-semibold uppercase tracking-wider text-[#F4EBD5]"
-          >
-            <ChevronLeft className="h-4 w-4 shrink-0" />
-            <span className="hidden min-[360px]:inline">Prev</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => jumpToStation(0)}
-            className="flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center rounded-xl px-2 py-1 text-center"
-          >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D6AD60]">
-              {activeMeta.chamberLabel}
-            </span>
-            <span className="font-wizarding w-full truncate text-sm font-bold uppercase tracking-wider text-[#F2CC65]">
-              {activeMeta.shortLabel}
-            </span>
-          </button>
-
-          {activeNavIdx + 1 < JOURNEY_STATIONS.length ? (
-            <button
-              type="button"
-              onClick={() => jumpToStation(activeNavIdx + 1)}
-              aria-label="Next section"
-              className="font-wizarding inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D6AD60]/55 bg-[#740F20]/90 px-3 text-xs font-semibold uppercase tracking-wider text-[#F4EBD5]"
-            >
-              <span className="hidden min-[360px]:inline">Next</span>
-              <ChevronRight className="h-4 w-4 shrink-0" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => jumpToStation(0)}
-              aria-label="Return to Home"
-              className="font-wizarding inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D6AD60]/55 bg-[#740F20]/90 px-3 text-xs font-semibold uppercase tracking-wider text-[#F4EBD5]"
-            >
-              <Home className="h-4 w-4 shrink-0" />
-              <span className="hidden min-[360px]:inline">Home</span>
-            </button>
-          )}
-        </nav>
-      )}
     </div>
   );
 }
