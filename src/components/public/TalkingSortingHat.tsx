@@ -49,6 +49,7 @@ interface SpeechRecognitionInstance {
 export function TalkingSortingHat() {
   const [open, setOpen] = useState(false);
   const [dockActive, setDockActive] = useState(false);
+  const [hiddenOnAbout, setHiddenOnAbout] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -82,8 +83,18 @@ export function TalkingSortingHat() {
       const detail = (e as CustomEvent<{ active?: boolean }>).detail;
       setDockActive(Boolean(detail?.active));
     };
+    const onNavUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<{ stationId?: string }>).detail;
+      const isAbout = detail?.stationId === "about";
+      setHiddenOnAbout(isAbout);
+      if (isAbout) setOpen(false);
+    };
     window.addEventListener("tw:mobile-dock-toggle", onDockToggle);
-    return () => window.removeEventListener("tw:mobile-dock-toggle", onDockToggle);
+    window.addEventListener("tw:nav-update", onNavUpdate);
+    return () => {
+      window.removeEventListener("tw:mobile-dock-toggle", onDockToggle);
+      window.removeEventListener("tw:nav-update", onNavUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -263,6 +274,8 @@ export function TalkingSortingHat() {
     setIsListening(true);
     recognition.start();
   };
+
+  if (hiddenOnAbout) return null;
 
   return (
     <div
