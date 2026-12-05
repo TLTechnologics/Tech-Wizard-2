@@ -270,8 +270,8 @@ export function GrandPortalHall({
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(12,8,5,0.22)_0%,rgba(7,5,3,0.72)_100%)]"
         />
 
-        {/* Proportionally Locked 3:4 Compass Stage (all 5 compass directions 100% visible) */}
-        <div className="relative z-10 aspect-[3/4] w-full max-w-[440px] max-h-[calc(100svh-5.25rem)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_94%,transparent_100%)]">
+        {/* Proportionally Locked 436:1024 Compass Stage (all 5 compass directions 100% visible) */}
+        <div className="relative z-10 aspect-[436/1024] h-full max-h-[100svh] w-auto max-w-full">
           <img
             src="/assets/images/mobile-compass.jpg"
             alt="TECH WIZARD 2027 — The Grand Portal Compass"
@@ -289,7 +289,7 @@ export function GrandPortalHall({
                 : "rgba(214, 173, 96, 0.32)",
               transform: enteringPortal ? "rotate(28deg) scale(1.03)" : "rotate(0deg) scale(1)",
             }}
-            className="pointer-events-none absolute left-[8.5%] top-[23.5%] h-[53%] w-[83%] rounded-full border border-dashed transition-all duration-500 ease-out"
+            className="pointer-events-none absolute left-[9%] top-[30%] h-[34%] w-[82%] rounded-full border border-dashed transition-all duration-500 ease-out"
           />
 
           {/* Magical Energy Ray from Central TW Emblem toward Selected Direction */}
@@ -298,8 +298,8 @@ export function GrandPortalHall({
               aria-hidden="true"
               style={{
                 left: "50%",
-                top: "51.5%",
-                width: "26%",
+                top: "46.5%",
+                width: "24%",
                 background: `linear-gradient(90deg, #FFF7DF 0%, ${enteringCfg.theme.glow} 45%, transparent 100%)`,
                 boxShadow: `0 0 18px ${enteringCfg.theme.glow}`,
                 transform: `translateY(-50%) rotate(${enteringCfg.compass.rayAngleDeg}deg) scaleX(1)`,
